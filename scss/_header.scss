@@ -12,9 +12,11 @@
   transition: background $transition-base, box-shadow $transition-base, padding $transition-base;
 
   &--scrolled {
-    @include glass(0.05);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
     padding: $spacing-sm 0;
-    border-bottom: 1px solid $glass-border;
+    border-bottom: 1px solid $color-border-light;
+    box-shadow: $shadow-sm;
   }
 
   &__container {
@@ -42,18 +44,18 @@
     font-family: $font-primary;
     font-size: $font-size-lg;
     font-weight: $font-weight-bold;
-    color: $color-neutral-0;
+    color: $color-neutral-900;
   }
 
   &__logo-accent {
-    color: $color-accent-cyan;
+    color: $color-neutral-500;
   }
 
   &__nav {
     display: flex;
     gap: $spacing-lg;
 
-    @include respond-below('md') {
+      @include respond-below('md') {
       display: none;
       position: fixed;
       top: 0;
@@ -63,7 +65,7 @@
       @include flex-center;
       flex-direction: column;
       gap: $spacing-xl;
-      @include glass(0.1);
+      background: $color-neutral-0;
       z-index: $z-modal;
 
       &.is-open {
@@ -76,19 +78,19 @@
   &__nav-link {
     font-size: $font-size-sm;
     font-weight: $font-weight-medium;
-    color: $color-neutral-300;
+    color: $color-neutral-500;
     padding: $spacing-xs $spacing-sm;
     border-radius: $radius-md;
     transition: color $transition-fast, background $transition-fast;
     position: relative;
 
     &:hover {
-      color: $color-neutral-0;
-      background: rgba(255, 255, 255, 0.1);
+      color: $color-neutral-900;
+      background: $color-neutral-100;
     }
 
     &--active {
-      color: $color-accent-cyan;
+      color: $color-neutral-900;
       font-weight: $font-weight-semibold;
     }
 
@@ -112,7 +114,7 @@
       display: block;
       width: 24px;
       height: 2px;
-      background: $color-neutral-0;
+      background: $color-neutral-900;
       border-radius: $radius-full;
       transition: transform $transition-base, opacity $transition-fast;
     }

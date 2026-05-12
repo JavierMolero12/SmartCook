@@ -21,18 +21,19 @@
   }
 
   &__label {
-    @include badge(rgba(255, 255, 255, 0.1), $color-neutral-0);
-    @include glass(0.1);
     font-size: $font-size-xs;
-    border: 1px solid $glass-border;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-full;
+    padding: $spacing-xs $spacing-sm;
+    color: $color-neutral-600;
     margin-bottom: $spacing-sm;
   }
 
-  &__title { @include heading($font-size-2xl); color: $color-neutral-0; margin-bottom: $spacing-sm; }
-  &__summary { @include body-text($font-size-sm, $color-neutral-300); }
+  &__title { @include heading($font-size-2xl); color: $color-neutral-900; margin-bottom: $spacing-sm; }
+  &__summary { @include body-text($font-size-sm, $color-neutral-600); }
 
   &__sort { display: flex; align-items: center; gap: $spacing-sm; }
-  &__sort-label { font-size: $font-size-sm; color: $color-neutral-300; white-space: nowrap; }
+  &__sort-label { font-size: $font-size-sm; color: $color-neutral-600; white-space: nowrap; }
 
   &__grid {
     display: grid;
@@ -45,8 +46,8 @@
     @include flex-col; align-items: center; text-align: center;
     padding: $spacing-4xl; gap: $spacing-md;
     &-icon { font-size: 4rem; animation: float 3s ease-in-out infinite; }
-    h3 { @include heading($font-size-xl); color: $color-neutral-0; }
-    p { @include body-text($font-size-base, $color-neutral-300); }
+    h3 { @include heading($font-size-xl); color: $color-neutral-900; }
+    p { @include body-text($font-size-base, $color-neutral-600); }
   }
 }
 
@@ -68,22 +69,17 @@
     .recipe-card__score-bar-fill { background: linear-gradient(90deg, $color-rating-mid, #fbbf24); }
   }
   &--low {
-    border-color: $glass-border-subtle; opacity: 0.75;
+    border-color: $color-border-light; opacity: 0.75;
     &:hover { opacity: 1; }
-    .recipe-card__score-bar-fill { background: linear-gradient(90deg, $color-rating-low, #f87171); }
+    .recipe-card__score-bar-fill { background: $color-rating-low; }
   }
 
   &--top {
-    position: relative; border: 2px solid transparent; background-clip: padding-box;
-    &::before {
-      content: ''; position: absolute; inset: -2px;
-      border-radius: calc(#{$radius-xl} + 2px);
-      background: $color-gold-border; z-index: -1;
-    }
+    position: relative; border: 2px solid $color-neutral-900; background-clip: padding-box;
     &::after {
-      content: '⭐ TOP RECOMENDACIÓN'; position: absolute; top: -12px; left: 50%;
+      content: 'TOP RECOMENDACIÓN'; position: absolute; top: -12px; left: 50%;
       transform: translateX(-50%); padding: $spacing-xs $spacing-md;
-      background: linear-gradient(135deg, #fbbf24, #f59e0b); color: $color-neutral-0;
+      background: $color-neutral-900; color: $color-neutral-0;
       font-size: $font-size-xs; font-weight: $font-weight-bold;
       border-radius: $radius-full; letter-spacing: 0.05em; white-space: nowrap;
     }
@@ -103,7 +99,7 @@
   &__header { @include flex-between; gap: $spacing-sm; margin-bottom: $spacing-sm; }
   &__name {
     font-family: $font-display; font-size: $font-size-lg; font-weight: $font-weight-bold;
-    color: $color-neutral-0; line-height: $line-height-tight; @include truncate(2); flex: 1;
+    color: $color-neutral-900; line-height: $line-height-tight; @include truncate(2); flex: 1;
   }
 
   &__classification { flex-shrink: 0; }
@@ -118,41 +114,41 @@
 
   &__score { margin-bottom: $spacing-md; }
   &__score-row { @include flex-between; margin-bottom: $spacing-xs; }
-  &__score-label { font-size: $font-size-xs; color: $color-neutral-400; font-weight: $font-weight-medium; text-transform: uppercase; letter-spacing: 0.05em; }
-  &__score-value { font-size: $font-size-sm; font-weight: $font-weight-bold; color: $color-neutral-0; }
-  &__score-bar { height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: $radius-full; overflow: hidden; }
+  &__score-label { font-size: $font-size-xs; color: $color-neutral-500; font-weight: $font-weight-medium; text-transform: uppercase; letter-spacing: 0.05em; }
+  &__score-value { font-size: $font-size-sm; font-weight: $font-weight-bold; color: $color-neutral-900; }
+  &__score-bar { height: 6px; background: $color-neutral-200; border-radius: $radius-full; overflow: hidden; }
   &__score-bar-fill { height: 100%; border-radius: $radius-full; transition: width 1s ease-out; }
 
   &__stars { display: flex; gap: 2px; margin-bottom: $spacing-md; }
   &__star {
     font-size: $font-size-md; transition: transform $transition-fast;
-    &--filled { color: #fbbf24; }
-    &--empty { color: rgba(255, 255, 255, 0.2); }
+    &--filled { color: $color-neutral-900; }
+    &--empty { color: $color-neutral-300; }
   }
 
   &__info { display: flex; flex-wrap: wrap; gap: $spacing-sm; margin-bottom: $spacing-md; }
-  &__info-tag { @include badge(rgba(255, 255, 255, 0.1), $color-neutral-300); font-size: $font-size-xs; text-transform: none; letter-spacing: 0; }
+  &__info-tag { @include badge($color-neutral-100, $color-neutral-600); font-size: $font-size-xs; text-transform: none; letter-spacing: 0; }
 
   &__ingredients { margin-bottom: $spacing-md; }
   &__ingredients-title { font-size: $font-size-xs; font-weight: $font-weight-semibold; color: $color-neutral-500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-sm; }
   &__ingredients-list { display: flex; flex-wrap: wrap; gap: $spacing-xs; }
   &__ingredient {
-    font-size: $font-size-xs; padding: 2px $spacing-sm; background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: $radius-full; color: $color-neutral-300;
-    &--match { background: rgba(217, 70, 239, 0.2); border-color: $color-accent-fuchsia; color: $color-neutral-0; font-weight: $font-weight-medium; }
+    font-size: $font-size-xs; padding: 2px $spacing-sm; background: $color-neutral-50;
+    border: 1px solid $color-border-light; border-radius: $radius-full; color: $color-neutral-600;
+    &--match { background: $color-neutral-900; border-color: $color-neutral-900; color: $color-neutral-0; font-weight: $font-weight-medium; }
   }
 
   &__justification {
-    padding: $spacing-md; background: rgba(255, 255, 255, 0.05); border-radius: $radius-lg;
-    border-left: 3px solid $color-accent-fuchsia; margin-bottom: $spacing-md;
+    padding: $spacing-md; background: $color-neutral-50; border-radius: $radius-sm;
+    border-left: 3px solid $color-neutral-900; margin-bottom: $spacing-md;
   }
-  &__justification-title { font-size: $font-size-xs; font-weight: $font-weight-bold; color: $color-accent-fuchsia; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-xs; }
-  &__justification-text { font-size: $font-size-sm; color: $color-neutral-300; line-height: $line-height-relaxed; }
+  &__justification-title { font-size: $font-size-xs; font-weight: $font-weight-bold; color: $color-neutral-900; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-xs; }
+  &__justification-text { font-size: $font-size-sm; color: $color-neutral-600; line-height: $line-height-relaxed; }
 
   &__link {
     display: inline-flex; align-items: center; gap: $spacing-xs;
-    color: $color-accent-cyan; font-size: $font-size-sm; font-weight: $font-weight-semibold;
+    color: $color-neutral-900; font-size: $font-size-sm; font-weight: $font-weight-semibold;
     transition: color $transition-fast, gap $transition-fast; margin-top: auto;
-    &:hover { color: lighten($color-accent-cyan, 10%); gap: $spacing-sm; }
+    &:hover { color: $color-neutral-600; gap: $spacing-sm; }
   }
 }

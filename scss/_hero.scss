@@ -22,11 +22,12 @@
   }
 
   &__badge {
-    @include badge(rgba(255, 255, 255, 0.1), $color-neutral-0);
-    @include glass(0.1);
     font-size: $font-size-sm;
-    padding: $spacing-sm $spacing-lg;
-    border: 1px solid $glass-border;
+    padding: $spacing-xs $spacing-sm;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-full;
+    background: $color-neutral-0;
+    color: $color-neutral-600;
     margin-bottom: $spacing-xl;
     animation: fadeInDown 0.6s ease-out 0.2s backwards;
   }
@@ -46,14 +47,13 @@
   }
 
   &__title-highlight {
-    color: $color-accent-cyan;
-    text-shadow: 0 0 15px rgba($color-accent-cyan, 0.4);
+    color: $color-neutral-900;
     position: relative;
     display: inline-block;
   }
 
   &__subtitle {
-    @include body-text($font-size-md, $color-neutral-300);
+    @include body-text($font-size-md, $color-neutral-600);
     max-width: 600px;
     margin-bottom: $spacing-2xl;
     animation: fadeInUp 0.8s ease-out 0.4s backwards;
@@ -68,18 +68,17 @@
     align-items: center;
     gap: $spacing-sm;
     padding: $spacing-md $spacing-2xl;
-    background: linear-gradient(135deg, $color-accent-fuchsia, $color-accent-purple);
+    background: $color-neutral-900;
     color: $color-neutral-0;
-    font-weight: $font-weight-semibold;
+    font-weight: $font-weight-medium;
     font-size: $font-size-md;
     border-radius: $radius-full;
-    box-shadow: $shadow-glow;
-    transition: transform $transition-base, box-shadow $transition-base;
+    transition: transform $transition-base, background $transition-base;
     animation: fadeInUp 0.8s ease-out 0.5s backwards;
 
     &:hover {
+      background: $color-neutral-700;
       transform: translateY(-2px);
-      box-shadow: 0 0 30px rgba($color-accent-fuchsia, 0.6);
     }
 
     &:active {
@@ -116,7 +115,7 @@
     font-family: $font-display;
     font-size: $font-size-2xl;
     font-weight: $font-weight-bold;
-    color: $color-neutral-0;
+    color: $color-neutral-900;
 
     @include respond-below('sm') {
       font-size: $font-size-xl;
@@ -125,7 +124,7 @@
 
   &__stat-label {
     font-size: $font-size-sm;
-    color: $color-neutral-400;
+    color: $color-neutral-500;
     font-weight: $font-weight-medium;
     text-transform: uppercase;
     letter-spacing: 0.05em;

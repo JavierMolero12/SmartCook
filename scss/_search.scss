@@ -17,16 +17,18 @@
   }
 
   &__label {
-    @include badge(rgba(255, 255, 255, 0.1), $color-neutral-0);
-    @include glass(0.1);
     font-size: $font-size-xs;
-    border: 1px solid $glass-border;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-full;
+    padding: $spacing-xs $spacing-sm;
+    color: $color-neutral-600;
     margin-bottom: $spacing-md;
+    display: inline-block;
   }
 
   &__title {
     @include heading($font-size-3xl);
-    color: $color-neutral-0;
+    color: $color-neutral-900;
     margin-bottom: $spacing-md;
 
     @include respond-below('md') {
@@ -35,7 +37,7 @@
   }
 
   &__description {
-    @include body-text($font-size-md, $color-neutral-300);
+    @include body-text($font-size-md, $color-neutral-600);
     max-width: 550px;
     margin-inline: auto;
   }
@@ -80,7 +82,7 @@
     gap: $spacing-sm;
     font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
-    color: $color-neutral-100;
+    color: $color-neutral-900;
   }
 
   &__icon {
@@ -121,10 +123,10 @@
     left: 0;
     right: 0;
     z-index: $z-dropdown;
-    @include glass(0.2);
-    background: rgba(15, 23, 42, 0.8);
-    border-radius: $radius-lg;
-    box-shadow: $glass-shadow;
+    background: $color-neutral-0;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-md;
+    box-shadow: $shadow-md;
     max-height: 200px;
     overflow-y: auto;
     display: none;
@@ -140,12 +142,12 @@
     padding: $spacing-sm $spacing-lg;
     cursor: pointer;
     font-size: $font-size-sm;
-    color: $color-neutral-100;
+    color: $color-neutral-900;
     transition: background $transition-fast;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: $color-accent-cyan;
+      background: $color-neutral-100;
+      color: $color-neutral-900;
     }
   }
 
@@ -161,24 +163,24 @@
     gap: $spacing-sm;
     cursor: pointer;
     font-size: $font-size-sm;
-    color: $color-neutral-300;
+    color: $color-neutral-600;
     padding: $spacing-sm $spacing-md;
-    border-radius: $radius-lg;
-    border: 1px solid $glass-border;
-    @include glass(0.05);
+    border-radius: $radius-sm;
+    border: 1px solid $color-border-light;
+    background: transparent;
     transition: border-color $transition-fast, background $transition-fast, color $transition-fast;
 
     &:hover {
-      border-color: rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.1);
+      border-color: $color-neutral-400;
+      background: $color-neutral-50;
     }
 
     input {
       display: none;
 
       &:checked + .form-group__radio-custom {
-        border-color: $color-accent-fuchsia;
-        background: $color-accent-fuchsia;
+        border-color: $color-neutral-900;
+        background: $color-neutral-900;
 
         &::after {
           transform: scale(1);
@@ -186,7 +188,7 @@
       }
 
       &:checked ~ span:last-child {
-        color: $color-neutral-0;
+        color: $color-neutral-900;
         font-weight: $font-weight-medium;
       }
     }
@@ -215,8 +217,8 @@
 
 // Estilo del radio padre cuando está seleccionado
 .form-group__radio:has(input:checked) {
-  border-color: $color-accent-fuchsia;
-  background: rgba(217, 70, 239, 0.15);
+  border-color: $color-neutral-900;
+  background: $color-neutral-50;
 }
 
 // ── Componente: Botones ──
@@ -234,18 +236,16 @@
   overflow: hidden;
 
   &--primary {
-    background: linear-gradient(135deg, $color-accent-fuchsia, $color-accent-purple);
+    background: $color-neutral-900;
     color: $color-neutral-0;
-    box-shadow: $shadow-glow;
 
     &:hover {
-      box-shadow: 0 0 30px rgba($color-accent-fuchsia, 0.6);
+      background: $color-neutral-700;
       transform: translateY(-2px);
     }
 
     &:active {
       transform: translateY(0);
-      box-shadow: 0 0 10px rgba($color-accent-fuchsia, 0.3);
     }
 
     &:disabled {
@@ -258,14 +258,13 @@
 
   &--ghost {
     background: transparent;
-    color: $color-neutral-300;
-    border: 1px solid $glass-border;
-    @include glass(0.05);
+    color: $color-neutral-600;
+    border: 1px solid $color-border-light;
 
     &:hover {
-      border-color: rgba(255, 255, 255, 0.3);
-      color: $color-neutral-0;
-      background: rgba(255, 255, 255, 0.1);
+      border-color: $color-neutral-900;
+      color: $color-neutral-900;
+      background: $color-neutral-50;
     }
   }
 

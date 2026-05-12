@@ -71,26 +71,22 @@
 }
 
 // ── Componentes ──
-@mixin glass($bg-opacity: 0.15) {
-  background: rgba(255, 255, 255, $bg-opacity);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid $glass-border;
-  border-top-color: rgba(255, 255, 255, 0.3);
-  border-left-color: rgba(255, 255, 255, 0.3);
+@mixin glass($bg-opacity: 0) {
+  // En estilo Radian el "glass" es solo un bloque sólido o transparente
+  background: transparent;
+  border: none;
 }
 
 @mixin card($padding: $spacing-xl) {
-  @include glass(0.08);
-  border-radius: $radius-xl;
+  background: $color-neutral-0;
+  border: 1px solid $color-neutral-200;
+  border-radius: $radius-md;
   padding: $padding;
-  box-shadow: $glass-shadow;
-  transition: transform $transition-base, background $transition-base, border-color $transition-base;
+  box-shadow: none;
+  transition: border-color $transition-base;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.12);
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.4);
+    border-color: $color-neutral-400;
   }
 }
 
@@ -113,25 +109,23 @@
   padding: $spacing-md $spacing-lg;
   font-family: $font-primary;
   font-size: $font-size-base;
-  color: $color-neutral-0;
-  @include glass(0.05);
-  border-radius: $radius-lg;
+  color: $color-neutral-900;
+  background: transparent;
+  border: 1px solid $color-neutral-300;
+  border-radius: $radius-sm;
   outline: none;
-  transition: border-color $transition-fast, box-shadow $transition-fast, background $transition-fast;
+  transition: border-color $transition-fast;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.4);
+    color: $color-neutral-400;
   }
 
   &:focus {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: $color-accent-fuchsia;
-    box-shadow: 0 0 0 2px rgba($color-accent-fuchsia, 0.3);
+    border-color: $color-neutral-900;
   }
 
   &.form-group__input--error {
     border-color: $color-danger;
-    box-shadow: 0 0 0 2px rgba($color-danger, 0.3);
   }
 }
 
@@ -181,14 +175,14 @@
     width: 6px;
   }
   &::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
+    background: $color-neutral-100;
     border-radius: $radius-full;
   }
   &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
+    background: $color-neutral-300;
     border-radius: $radius-full;
     &:hover {
-      background: rgba(255, 255, 255, 0.3);
+      background: $color-neutral-400;
     }
   }
 }

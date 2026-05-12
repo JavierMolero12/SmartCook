@@ -15,18 +15,23 @@
   &__header { text-align: center; margin-bottom: $spacing-2xl; }
 
   &__label {
-    @include badge(rgba(255, 255, 255, 0.1), $color-neutral-0);
-    @include glass(0.1);
-    font-size: $font-size-xs; border: 1px solid $glass-border; margin-bottom: $spacing-md;
+    font-size: $font-size-xs;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-full;
+    padding: $spacing-xs $spacing-sm;
+    color: $color-neutral-600;
+    margin-bottom: $spacing-md;
+    display: inline-block;
   }
 
-  &__title { @include heading($font-size-3xl); color: $color-neutral-0; @include respond-below('md') { font-size: $font-size-2xl; } }
+  &__title { @include heading($font-size-3xl); color: $color-neutral-900; @include respond-below('md') { font-size: $font-size-2xl; } }
 
   &__card {
     max-width: 800px; margin: 0 auto;
-    @include glass(0.08);
-    border-radius: $radius-2xl;
-    padding: $spacing-2xl; box-shadow: $glass-shadow; position: relative; overflow: hidden;
+    background: $color-neutral-0;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-md;
+    padding: $spacing-2xl; box-shadow: $shadow-lg; position: relative; overflow: hidden;
   }
 }
 
@@ -39,14 +44,14 @@
   }
 
   &__meal-info { flex: 1; }
-  &__meal-name { @include heading($font-size-2xl); color: $color-neutral-0; margin-bottom: $spacing-xs; }
+  &__meal-name { @include heading($font-size-2xl); color: $color-neutral-900; margin-bottom: $spacing-xs; }
   &__meal-meta { display: flex; gap: $spacing-md; flex-wrap: wrap; }
-  &__meal-tag { @include badge(rgba(255, 255, 255, 0.1), $color-neutral-300); font-size: $font-size-xs; }
+  &__meal-tag { @include badge($color-neutral-100, $color-neutral-600); font-size: $font-size-xs; }
 
   &__score-circle {
     width: 90px; height: 90px; border-radius: 50%; @include flex-center; flex-direction: column;
-    background: linear-gradient(135deg, $color-accent-fuchsia, $color-accent-purple);
-    color: $color-neutral-0; box-shadow: $shadow-glow;
+    background: $color-neutral-900;
+    color: $color-neutral-0;
     flex-shrink: 0; animation: bounceIn 0.6s ease 0.3s backwards;
   }
 
@@ -64,43 +69,44 @@
 
   &__section { margin-bottom: $spacing-lg; }
   &__section-title {
-    font-size: $font-size-sm; font-weight: $font-weight-bold; color: $color-accent-cyan;
+    font-size: $font-size-sm; font-weight: $font-weight-bold; color: $color-neutral-900;
     text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-md;
-    padding-bottom: $spacing-sm; border-bottom: 1px solid $glass-border;
+    padding-bottom: $spacing-sm; border-bottom: 1px solid $color-border-light;
   }
 
   &__ingredients-grid { display: flex; flex-wrap: wrap; gap: $spacing-sm; }
   &__ingredient-item {
     display: flex; align-items: center; gap: $spacing-xs; font-size: $font-size-sm;
-    padding: $spacing-xs $spacing-sm; background: rgba(255, 255, 255, 0.05); border-radius: $radius-md;
-    border: 1px solid $glass-border-subtle; color: $color-neutral-300;
-    &--match { border-color: $color-accent-fuchsia; background: rgba(217, 70, 239, 0.2); color: $color-neutral-0; font-weight: $font-weight-medium; }
+    padding: $spacing-xs $spacing-sm; background: $color-neutral-50; border-radius: $radius-sm;
+    border: 1px solid $color-border-light; color: $color-neutral-600;
+    &--match { border-color: $color-neutral-900; background: $color-neutral-900; color: $color-neutral-0; font-weight: $font-weight-medium; }
   }
 
   &__justification {
-    grid-column: 1 / -1; padding: $spacing-xl; background: rgba(255, 255, 255, 0.05);
-    border-radius: $radius-xl; border-left: 4px solid $color-accent-fuchsia;
+    grid-column: 1 / -1; padding: $spacing-xl; background: $color-neutral-50;
+    border-radius: $radius-sm; border-left: 4px solid $color-neutral-900;
   }
   &__justification-title {
     display: flex; align-items: center; gap: $spacing-sm;
-    font-size: $font-size-base; font-weight: $font-weight-bold; color: $color-accent-fuchsia;
+    font-size: $font-size-base; font-weight: $font-weight-bold; color: $color-neutral-900;
     margin-bottom: $spacing-md;
   }
-  &__justification-text { font-size: $font-size-base; color: $color-neutral-300; line-height: $line-height-relaxed; }
+  &__justification-text { font-size: $font-size-base; color: $color-neutral-600; line-height: $line-height-relaxed; }
   &__justification-points { margin-top: $spacing-md; }
   &__justification-point {
     display: flex; align-items: flex-start; gap: $spacing-sm; margin-bottom: $spacing-sm;
-    font-size: $font-size-sm; color: $color-neutral-300;
-    &::before { content: '✓'; color: $color-accent-fuchsia; font-weight: $font-weight-bold; flex-shrink: 0; }
+    font-size: $font-size-sm; color: $color-neutral-600;
+    &::before { content: '✓'; color: $color-neutral-900; font-weight: $font-weight-bold; flex-shrink: 0; }
   }
 
   &__actions { grid-column: 1 / -1; @include flex-center; gap: $spacing-md; margin-top: $spacing-lg; }
   &__btn-source {
     display: inline-flex; align-items: center; gap: $spacing-sm;
-    padding: $spacing-md $spacing-xl; background: linear-gradient(135deg, $color-accent-cyan, $color-accent-blue); color: $color-neutral-0;
-    border-radius: $radius-full; font-weight: $font-weight-semibold; box-shadow: 0 0 15px rgba($color-accent-cyan, 0.4);
-    transition: box-shadow $transition-fast, transform $transition-fast;
-    &:hover { box-shadow: 0 0 25px rgba($color-accent-cyan, 0.6); transform: translateY(-1px); }
+    padding: $spacing-md $spacing-xl; background: $color-neutral-0; color: $color-neutral-900;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-full; font-weight: $font-weight-medium;
+    transition: background $transition-fast, border-color $transition-fast;
+    &:hover { background: $color-neutral-50; border-color: $color-neutral-900; transform: translateY(-1px); }
   }
 }
 
@@ -110,18 +116,18 @@
 
 .loader-overlay {
   position: fixed; inset: 0; @include flex-center; z-index: $z-overlay;
-  background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(5px);
   display: none;
 
   &.is-visible { display: flex; animation: fadeIn 0.3s ease; }
 
   &__content { @include flex-col; align-items: center; gap: $spacing-lg; }
   &__spinner {
-    width: 48px; height: 48px; border: 4px solid rgba(255, 255, 255, 0.1);
-    border-top-color: $color-accent-fuchsia; border-radius: 50%; animation: spin 0.8s linear infinite;
+    width: 48px; height: 48px; border: 4px solid $color-border-light;
+    border-top-color: $color-neutral-900; border-radius: 50%; animation: spin 0.8s linear infinite;
   }
-  &__text { font-size: $font-size-lg; font-weight: $font-weight-semibold; color: $color-neutral-0; }
-  &__subtext { font-size: $font-size-sm; color: $color-neutral-400; }
+  &__text { font-size: $font-size-lg; font-weight: $font-weight-semibold; color: $color-neutral-900; }
+  &__subtext { font-size: $font-size-sm; color: $color-neutral-500; }
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -129,21 +135,21 @@
 // ═══════════════════════════════════════════════════════════════
 
 .footer {
-  padding: $spacing-2xl 0; background: transparent; color: $color-neutral-400;
-  border-top: 1px solid $glass-border-subtle;
+  padding: $spacing-2xl 0; background: $color-neutral-0; color: $color-neutral-600;
+  border-top: 1px solid $color-border-light;
   position: relative; z-index: 1;
 
   &__container { @include container; @include flex-between; flex-wrap: wrap; gap: $spacing-lg;
     @include respond-below('md') { flex-direction: column; text-align: center; }
   }
 
-  &__logo { font-size: $font-size-lg; font-weight: $font-weight-bold; color: $color-neutral-0; }
-  &__logo-accent { color: $color-accent-cyan; }
+  &__logo { font-size: $font-size-lg; font-weight: $font-weight-bold; color: $color-neutral-900; }
+  &__logo-accent { color: $color-neutral-500; }
   &__tagline { font-size: $font-size-sm; margin-top: $spacing-xs; }
 
   &__info { font-size: $font-size-sm; text-align: right;
     @include respond-below('md') { text-align: center; }
-    a { color: $color-primary-400; &:hover { text-decoration: underline; } }
+    a { color: $color-neutral-900; &:hover { text-decoration: underline; } }
     p + p { margin-top: $spacing-xs; }
   }
 }
