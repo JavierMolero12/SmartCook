@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartCook — Tu asistente inteligente de cocina. Encuentra la receta perfecta según tus ingredientes, preferencias y tiempo disponible.">
+    <meta name="keywords" content="recetas, cocina, ingredientes, recomendación, SmartCook">
+    <meta name="author" content="Javier Molero">
+    <title>SmartCook — Recetas Inteligentes</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <!-- Estilos compilados -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HEADER / NAVEGACIÓN                         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <header class="header" id="header">
+        <div class="header__container">
+            <a href="#" class="header__logo">
+                <span class="header__logo-icon">🍳</span>
+                <span class="header__logo-text">Smart<span class="header__logo-accent">Cook</span></span>
+            </a>
+            <nav class="header__nav">
+                <a href="#search-section" class="header__nav-link header__nav-link--active">Buscar</a>
+                <a href="#results-section" class="header__nav-link">Resultados</a>
+                <a href="#recommendation-section" class="header__nav-link">Recomendación</a>
+            </nav>
+            <button class="header__menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HERO SECTION                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero__background">
+            <div class="hero__gradient"></div>
+            <div class="hero__particles" id="particles"></div>
+        </div>
+        <div class="hero__content">
+            <span class="hero__badge">🧠 Recomendación Inteligente</span>
+            <h1 class="hero__title">
+                Descubre qué <span class="hero__title-highlight">cocinar</span> hoy
+            </h1>
+            <p class="hero__subtitle">
+                Introduce tus ingredientes y preferencias. Nuestro algoritmo analizará cientos de recetas
+                reales y te recomendará la opción perfecta para ti.
+            </p>
+            <a href="#search-section" class="hero__cta">
+                <span>Empezar a buscar</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+            <div class="hero__stats">
+                <div class="hero__stat">
+                    <span class="hero__stat-number" id="stat-recipes">300+</span>
+                    <span class="hero__stat-label">Recetas</span>
+                </div>
+                <div class="hero__stat">
+                    <span class="hero__stat-number">26</span>
+                    <span class="hero__stat-label">Categorías</span>
+                </div>
+                <div class="hero__stat">
+                    <span class="hero__stat-number">575+</span>
+                    <span class="hero__stat-label">Ingredientes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECCIÓN DE BÚSQUEDA                         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="search" id="search-section">
+        <div class="search__container">
+            <div class="search__header">
+                <span class="search__label">Paso 1</span>
+                <h2 class="search__title">Define tus criterios</h2>
+                <p class="search__description">
+                    Cuantos más criterios introduzcas, más precisa será la recomendación.
+                    Como mínimo, indica un ingrediente principal.
+                </p>
+            </div>
+
+            <form class="search__form" id="search-form" novalidate>
+                <div class="search__form-grid">
+                    <!-- Ingrediente Principal -->
+                    <div class="form-group" id="group-ingredient">
+                        <label class="form-group__label" for="ingredient">
+                            <span class="form-group__icon">🥩</span>
+                            Ingrediente principal *
+                        </label>
+                        <input
+                            type="text"
+                            class="form-group__input"
+                            id="ingredient"
+                            name="ingredient"
+                            placeholder="Ej: chicken, salmon, rice..."
+                            autocomplete="off"
+                            required
+                        >
+                        <span class="form-group__error" id="error-ingredient"></span>
+                        <div class="form-group__suggestions" id="suggestions-ingredient"></div>
+                    </div>
+
+                    <!-- Tipo de Cocina (Área) -->
+                    <div class="form-group" id="group-area">
+                        <label class="form-group__label" for="area">
+                            <span class="form-group__icon">🌍</span>
+                            Tipo de cocina
+                        </label>
+                        <select class="form-group__select" id="area" name="area">
+                            <option value="">Cualquiera</option>
+                        </select>
+                    </div>
+
+                    <!-- Categoría -->
+                    <div class="form-group" id="group-category">
+                        <label class="form-group__label" for="category">
+                            <span class="form-group__icon">📂</span>
+                            Categoría
+                        </label>
+                        <select class="form-group__select" id="category" name="category">
+                            <option value="">Cualquiera</option>
+                        </select>
+                    </div>
+
+                    <!-- Máximo de ingredientes -->
+                    <div class="form-group" id="group-max-ingredients">
+                        <label class="form-group__label" for="max-ingredients">
+                            <span class="form-group__icon">📊</span>
+                            Máximo de ingredientes
+                        </label>
+                        <input
+                            type="number"
+                            class="form-group__input"
+                            id="max-ingredients"
+                            name="maxIngredients"
+                            placeholder="Ej: 10"
+                            min="2"
+                            max="30"
+                        >
+                        <span class="form-group__error" id="error-max-ingredients"></span>
+                    </div>
+
+                    <!-- Preferencia por simplicidad -->
+                    <div class="form-group form-group--full" id="group-simplicity">
+                        <label class="form-group__label">
+                            <span class="form-group__icon">⚡</span>
+                            Preferencia de simplicidad
+                        </label>
+                        <div class="form-group__radio-group">
+                            <label class="form-group__radio">
+                                <input type="radio" name="simplicity" value="any" checked>
+                                <span class="form-group__radio-custom"></span>
+                                <span>Sin preferencia</span>
+                            </label>
+                            <label class="form-group__radio">
+                                <input type="radio" name="simplicity" value="simple">
+                                <span class="form-group__radio-custom"></span>
+                                <span>Recetas simples (≤ 8 ingredientes)</span>
+                            </label>
+                            <label class="form-group__radio">
+                                <input type="radio" name="simplicity" value="moderate">
+                                <span class="form-group__radio-custom"></span>
+                                <span>Moderadas (9-14 ingredientes)</span>
+                            </label>
+                            <label class="form-group__radio">
+                                <input type="radio" name="simplicity" value="complex">
+                                <span class="form-group__radio-custom"></span>
+                                <span>Recetas complejas (15+ ingredientes)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="search__actions">
+                    <button type="submit" class="btn btn--primary" id="btn-search">
+                        <span class="btn__text">Buscar recetas</span>
+                        <span class="btn__loader" aria-hidden="true"></span>
+                    </button>
+                    <button type="reset" class="btn btn--ghost" id="btn-reset">
+                        Limpiar filtros
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- LOADING OVERLAY                             -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="loader-overlay" id="loader-overlay" aria-hidden="true">
+        <div class="loader-overlay__content">
+            <div class="loader-overlay__spinner"></div>
+            <p class="loader-overlay__text">Analizando recetas...</p>
+            <p class="loader-overlay__subtext" id="loader-status">Consultando TheMealDB</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECCIÓN DE RESULTADOS                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="results" id="results-section" aria-live="polite">
+        <div class="results__container">
+            <div class="results__header">
+                <div>
+                    <span class="results__label">Paso 2</span>
+                    <h2 class="results__title">Resultados del análisis</h2>
+                    <p class="results__summary" id="results-summary"></p>
+                </div>
+                <div class="results__sort">
+                    <label for="sort-select" class="results__sort-label">Ordenar por:</label>
+                    <select id="sort-select" class="form-group__select form-group__select--small">
+                        <option value="score-desc">Puntuación ↓</option>
+                        <option value="score-asc">Puntuación ↑</option>
+                        <option value="ingredients-asc">Menos ingredientes</option>
+                        <option value="ingredients-desc">Más ingredientes</option>
+                        <option value="name-asc">Nombre A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results__grid" id="results-grid">
+                <!-- Las tarjetas de receta se inyectan aquí dinámicamente -->
+            </div>
+
+            <div class="results__empty" id="results-empty" hidden>
+                <span class="results__empty-icon">🍽️</span>
+                <h3>No se encontraron recetas</h3>
+                <p>Prueba con otros criterios de búsqueda o un ingrediente diferente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECCIÓN DE RECOMENDACIÓN FINAL              -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="recommendation" id="recommendation-section" aria-live="polite">
+        <div class="recommendation__container">
+            <div class="recommendation__header">
+                <span class="recommendation__label">Paso 3</span>
+                <h2 class="recommendation__title">Nuestra Recomendación</h2>
+            </div>
+
+            <div class="recommendation__card" id="recommendation-card">
+                <!-- Contenido inyectado dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__brand">
+                <span class="footer__logo">🍳 Smart<span class="footer__logo-accent">Cook</span></span>
+                <p class="footer__tagline">Tu asistente inteligente de cocina</p>
+            </div>
+            <div class="footer__info">
+                <p>Datos proporcionados por <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a></p>
+                <p>Javier Molero — DAW Recuperación 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Principal -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

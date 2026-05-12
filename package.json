@@ -1,0 +1,17 @@
+{
+  "name": "smartcook",
+  "version": "1.0.0",
+  "description": "SmartCook — Aplicación web inteligente de recomendación de recetas",
+  "main": "index.html",
+  "scripts": {
+    "scss:build": "sass scss/main.scss css/main.css --style=expanded --no-source-map",
+    "scss:watch": "sass scss/main.scss css/main.css --watch --style=expanded",
+    "build": "npm run scss:build"
+  },
+  "keywords": ["recetas", "cocina", "smartcook", "themealdb"],
+  "author": "Javier Molero",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.99.0"
+  }
+}
