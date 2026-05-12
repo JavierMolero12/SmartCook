@@ -20,11 +20,74 @@ body {
   font-size: $font-size-base;
   font-weight: $font-weight-regular;
   line-height: $line-height-normal;
-  color: $color-neutral-700;
-  background: $color-neutral-50;
+  color: $color-neutral-100;
+  background: $color-primary-900;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+// ── Liquid Background ──
+.liquid-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: $z-bg;
+  overflow: hidden;
+  background: $color-primary-900;
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: floatBlob 20s infinite alternate ease-in-out;
+  }
+
+  .blob-1 {
+    width: 600px;
+    height: 600px;
+    background: $color-accent-fuchsia;
+    top: -10%;
+    left: -10%;
+    animation-delay: 0s;
+  }
+
+  .blob-2 {
+    width: 500px;
+    height: 500px;
+    background: $color-accent-cyan;
+    bottom: -20%;
+    right: -10%;
+    animation-delay: -5s;
+  }
+
+  .blob-3 {
+    width: 400px;
+    height: 400px;
+    background: $color-accent-indigo;
+    top: 40%;
+    left: 40%;
+    animation-delay: -10s;
+  }
+
+  .blob-4 {
+    width: 450px;
+    height: 450px;
+    background: $color-accent-purple;
+    top: 20%;
+    right: 10%;
+    animation-delay: -15s;
+  }
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(100px, 50px) scale(1.1); }
+  66% { transform: translate(-50px, 150px) scale(0.9); }
+  100% { transform: translate(-100px, -50px) scale(1.05); }
 }
 
 img {
@@ -55,12 +118,12 @@ ul, ol {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: $color-neutral-900;
+  color: $color-neutral-0;
 }
 
 ::selection {
-  background: rgba($color-primary-400, 0.25);
-  color: $color-neutral-900;
+  background: rgba($color-accent-fuchsia, 0.4);
+  color: $color-neutral-0;
 }
 
 // ── Utilidades Globales ──
