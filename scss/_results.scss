@@ -22,10 +22,11 @@
 
   &__label {
     font-size: $font-size-xs;
-    border: 1px solid $color-border-light;
-    border-radius: $radius-full;
-    padding: $spacing-xs $spacing-sm;
-    color: $color-neutral-600;
+    border-bottom: 1px solid $color-accent-terracotta;
+    color: $color-accent-terracotta;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding-bottom: $spacing-xs;
     margin-bottom: $spacing-sm;
   }
 
@@ -75,13 +76,13 @@
   }
 
   &--top {
-    position: relative; border: 2px solid $color-neutral-900; background-clip: padding-box;
+    position: relative; border: 2px solid $color-accent-terracotta; background-clip: padding-box;
     &::after {
       content: 'TOP RECOMENDACIÓN'; position: absolute; top: -12px; left: 50%;
       transform: translateX(-50%); padding: $spacing-xs $spacing-md;
-      background: $color-neutral-900; color: $color-neutral-0;
+      background: $color-accent-terracotta; color: $color-neutral-0;
       font-size: $font-size-xs; font-weight: $font-weight-bold;
-      border-radius: $radius-full; letter-spacing: 0.05em; white-space: nowrap;
+      border-radius: 0; letter-spacing: 0.1em; white-space: nowrap;
     }
   }
 
@@ -93,8 +94,8 @@
   }
 
   &__badges { position: absolute; top: $spacing-md; left: $spacing-md; display: flex; gap: $spacing-xs; flex-wrap: wrap; }
-  &__category-badge { @include badge(rgba(0,0,0,0.6), $color-neutral-0); backdrop-filter: blur(8px); font-size: 0.65rem; }
-  &__area-badge { @include badge(rgba($color-primary-600, 0.85), $color-neutral-0); font-size: 0.65rem; }
+  &__category-badge { @include badge(rgba(0,0,0,0.5), $color-neutral-0); backdrop-filter: blur(8px); font-size: 0.65rem; border-radius: 0; }
+  &__area-badge { @include badge(rgba($color-accent-terracotta, 0.85), $color-neutral-0); font-size: 0.65rem; border-radius: 0; }
 
   &__header { @include flex-between; gap: $spacing-sm; margin-bottom: $spacing-sm; }
   &__name {
@@ -134,21 +135,22 @@
   &__ingredients-list { display: flex; flex-wrap: wrap; gap: $spacing-xs; }
   &__ingredient {
     font-size: $font-size-xs; padding: 2px $spacing-sm; background: $color-neutral-50;
-    border: 1px solid $color-border-light; border-radius: $radius-full; color: $color-neutral-600;
-    &--match { background: $color-neutral-900; border-color: $color-neutral-900; color: $color-neutral-0; font-weight: $font-weight-medium; }
+    border: 1px solid $color-border-light; border-radius: 0; color: $color-neutral-600;
+    &--match { background: $color-accent-terracotta; border-color: $color-accent-terracotta; color: $color-neutral-0; font-weight: $font-weight-medium; }
   }
 
   &__justification {
-    padding: $spacing-md; background: $color-neutral-50; border-radius: $radius-sm;
-    border-left: 3px solid $color-neutral-900; margin-bottom: $spacing-md;
+    padding: $spacing-md; background: $color-neutral-50; border-radius: 0;
+    border-left: 3px solid $color-accent-terracotta; margin-bottom: $spacing-md;
   }
-  &__justification-title { font-size: $font-size-xs; font-weight: $font-weight-bold; color: $color-neutral-900; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-xs; }
+  &__justification-title { font-size: $font-size-xs; font-weight: $font-weight-bold; color: $color-accent-terracotta; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-xs; }
   &__justification-text { font-size: $font-size-sm; color: $color-neutral-600; line-height: $line-height-relaxed; }
 
   &__link {
     display: inline-flex; align-items: center; gap: $spacing-xs;
-    color: $color-neutral-900; font-size: $font-size-sm; font-weight: $font-weight-semibold;
+    color: $color-neutral-900; font-size: $font-size-sm; font-weight: $font-weight-medium;
+    text-transform: uppercase; letter-spacing: 0.05em;
     transition: color $transition-fast, gap $transition-fast; margin-top: auto;
-    &:hover { color: $color-neutral-600; gap: $spacing-sm; }
+    &:hover { color: $color-accent-terracotta; gap: $spacing-sm; }
   }
 }

@@ -8,8 +8,16 @@
   @include flex-center;
   overflow: hidden;
   padding: $spacing-4xl $container-padding;
+  background-image: url('https://images.unsplash.com/photo-1495195134817-a1a2807f6e1e?q=80&w=2560&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
 
-  // Background is now handled by .liquid-bg globally
+  &__background {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(250, 249, 246, 0.95) 0%, rgba(250, 249, 246, 0.6) 100%);
+    z-index: 0;
+  }
 
   &__content {
     position: relative;
@@ -24,10 +32,11 @@
   &__badge {
     font-size: $font-size-sm;
     padding: $spacing-xs $spacing-sm;
-    border: 1px solid $color-border-light;
-    border-radius: $radius-full;
-    background: $color-neutral-0;
-    color: $color-neutral-600;
+    border-radius: 0;
+    border-bottom: 1px solid $color-accent-terracotta;
+    color: $color-accent-terracotta;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     margin-bottom: $spacing-xl;
     animation: fadeInDown 0.6s ease-out 0.2s backwards;
   }
@@ -68,16 +77,20 @@
     align-items: center;
     gap: $spacing-sm;
     padding: $spacing-md $spacing-2xl;
-    background: $color-neutral-900;
-    color: $color-neutral-0;
-    font-weight: $font-weight-medium;
+    background: transparent;
+    color: $color-neutral-900;
+    font-weight: $font-weight-regular;
     font-size: $font-size-md;
-    border-radius: $radius-full;
-    transition: transform $transition-base, background $transition-base;
+    border: 1px solid $color-neutral-900;
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all $transition-base;
     animation: fadeInUp 0.8s ease-out 0.5s backwards;
 
     &:hover {
-      background: $color-neutral-700;
+      background: $color-neutral-900;
+      color: $color-neutral-0;
       transform: translateY(-2px);
     }
 
@@ -114,7 +127,7 @@
   &__stat-number {
     font-family: $font-display;
     font-size: $font-size-2xl;
-    font-weight: $font-weight-bold;
+    font-weight: $font-weight-regular; // More elegant for serif
     color: $color-neutral-900;
 
     @include respond-below('sm') {
@@ -123,10 +136,9 @@
   }
 
   &__stat-label {
-    font-size: $font-size-sm;
-    color: $color-neutral-500;
-    font-weight: $font-weight-medium;
+    font-size: $font-size-xs;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
+    color: $color-accent-terracotta;
   }
 }

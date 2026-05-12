@@ -18,10 +18,11 @@
 
   &__label {
     font-size: $font-size-xs;
-    border: 1px solid $color-border-light;
-    border-radius: $radius-full;
-    padding: $spacing-xs $spacing-sm;
-    color: $color-neutral-600;
+    border-bottom: 1px solid $color-accent-terracotta;
+    color: $color-accent-terracotta;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding-bottom: $spacing-xs;
     margin-bottom: $spacing-md;
     display: inline-block;
   }
@@ -125,7 +126,7 @@
     z-index: $z-dropdown;
     background: $color-neutral-0;
     border: 1px solid $color-border-light;
-    border-radius: $radius-md;
+    border-radius: 0;
     box-shadow: $shadow-md;
     max-height: 200px;
     overflow-y: auto;
@@ -228,19 +229,23 @@
   justify-content: center;
   gap: $spacing-sm;
   padding: $spacing-md $spacing-2xl;
-  font-weight: $font-weight-semibold;
+  font-weight: $font-weight-regular;
   font-size: $font-size-base;
-  border-radius: $radius-full;
+  border: 1px solid $color-neutral-900;
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   transition: all $transition-base;
   position: relative;
   overflow: hidden;
 
   &--primary {
-    background: $color-neutral-900;
-    color: $color-neutral-0;
+    background: transparent;
+    color: $color-neutral-900;
 
     &:hover {
-      background: $color-neutral-700;
+      background: $color-neutral-900;
+      color: $color-neutral-0;
       transform: translateY(-2px);
     }
 
@@ -253,6 +258,18 @@
       cursor: not-allowed;
       transform: none;
       box-shadow: none;
+    }
+  }
+
+  &--secondary {
+    background: transparent;
+    color: $color-neutral-600;
+    border-color: $color-border-light;
+
+    &:hover {
+      background: $color-neutral-100;
+      color: $color-neutral-900;
+      border-color: $color-neutral-900;
     }
   }
 

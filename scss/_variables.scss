@@ -16,33 +16,36 @@ $color-primary-800: #262626;
 $color-primary-900: #171717; // Gris muy oscuro casi negro
 
 // ── Colores de Acento (Minimalistas) ──
-$color-accent-cyan:    #171717; // En estilo minimalista, el acento es negro/oscuro
-$color-accent-blue:    #171717;
-$color-accent-indigo:  #171717;
-$color-accent-purple:  #171717;
-$color-accent-fuchsia: #171717;
-$color-accent-rose:    #171717;
-$color-accent-orange:  #171717;
+$color-accent-terracotta: #E07A5F;
+$color-accent-sand:       #D4A373;
+$color-accent-sage:       #81B29A;
+$color-accent-cyan:       $color-accent-terracotta; 
+$color-accent-blue:       $color-accent-terracotta;
+$color-accent-indigo:     $color-accent-terracotta;
+$color-accent-purple:     $color-accent-terracotta;
+$color-accent-fuchsia:    $color-accent-terracotta;
+$color-accent-rose:       $color-accent-terracotta;
+$color-accent-orange:     $color-accent-terracotta;
 
 $color-accent-main: #111111;
 $color-accent-hover: lighten($color-accent-main, 15%);
 
 // ── Colores Neutros (Específicos) ──
-$color-neutral-0:   #ffffff; // Blanco puro
-$color-neutral-50:  #fafafa;
-$color-neutral-100: #f5f5f5;
-$color-neutral-200: #e5e5e5;
-$color-neutral-300: #d4d4d4;
-$color-neutral-400: #a3a3a3;
-$color-neutral-500: #737373;
-$color-neutral-600: #525252;
-$color-neutral-700: #404040;
-$color-neutral-800: #262626;
-$color-neutral-900: #171717;
+$color-neutral-0:   #faf9f6; // Crema / Off-white (Altaloma)
+$color-neutral-50:  #f3f1eb;
+$color-neutral-100: #ebe8e0;
+$color-neutral-200: #e0ddd3;
+$color-neutral-300: #c9c5ba;
+$color-neutral-400: #a8a49a;
+$color-neutral-500: #85827a;
+$color-neutral-600: #66635d;
+$color-neutral-700: #4a4843;
+$color-neutral-800: #33312e;
+$color-neutral-900: #1a1a1a; // Soft black
 
 // ── Colores de Borde ──
-$color-border-light: #e5e5e5;
-$color-border-dark: #333333;
+$color-border-light: #e0ddd3;
+$color-border-dark:  #33312e;
 
 // ── Sin Glassmorphism ──
 $glass-bg-light:       transparent;

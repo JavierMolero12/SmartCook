@@ -146,7 +146,7 @@ export function renderRecommendation(topMeal, searchIngredient) {
 
                 <div class="reco__section">
                     <h4 class="reco__section-title">Instrucciones</h4>
-                    <p style="font-size:0.9rem;color:#5c5a54;line-height:1.7;max-height:300px;overflow-y:auto;">
+                    <p class="reco__instructions-text">
                         ${meal.strInstructions ? meal.strInstructions.replace(/\n/g, '<br>') : 'No disponibles.'}
                     </p>
                 </div>
@@ -166,7 +166,7 @@ export function renderRecommendation(topMeal, searchIngredient) {
                         </a>
                     ` : ''}
                     ${meal.strSource ? `
-                        <a href="${meal.strSource}" target="_blank" rel="noopener" class="reco__btn-source" style="background:#454340;">
+                        <a href="${meal.strSource}" target="_blank" rel="noopener" class="reco__btn-source reco__btn-source--primary">
                             📖 Receta original
                         </a>
                     ` : ''}
