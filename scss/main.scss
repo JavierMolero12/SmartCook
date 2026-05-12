@@ -1,0 +1,19 @@
+// ═══════════════════════════════════════════════════════════════
+// SMARTCOOK — ARCHIVO PRINCIPAL SCSS
+// Punto de entrada que orquesta todos los parciales
+// ═══════════════════════════════════════════════════════════════
+
+// 1. Configuración (sin output CSS)
+@import 'variables';
+@import 'mixins';
+
+// 2. Base y animaciones
+@import 'animations';
+@import 'base';
+
+// 3. Componentes
+@import 'header';
+@import 'hero';
+@import 'search';
+@import 'results';
+@import 'recommendation';

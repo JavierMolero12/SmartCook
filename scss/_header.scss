@@ -1,0 +1,128 @@
+// ═══════════════════════════════════════════════════════════════
+// SMARTCOOK — COMPONENTE: HEADER
+// ═══════════════════════════════════════════════════════════════
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: $z-fixed;
+  padding: $spacing-md 0;
+  transition: background $transition-base, box-shadow $transition-base, padding $transition-base;
+
+  &--scrolled {
+    @include glass(0.92);
+    box-shadow: $shadow-sm;
+    padding: $spacing-sm 0;
+    border-bottom: 1px solid rgba($color-neutral-200, 0.5);
+  }
+
+  &__container {
+    @include container;
+    @include flex-between;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    text-decoration: none;
+    transition: transform $transition-fast;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  &__logo-icon {
+    font-size: $font-size-xl;
+  }
+
+  &__logo-text {
+    font-family: $font-primary;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-neutral-900;
+  }
+
+  &__logo-accent {
+    color: $color-primary-500;
+  }
+
+  &__nav {
+    display: flex;
+    gap: $spacing-lg;
+
+    @include respond-below('md') {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      @include flex-center;
+      flex-direction: column;
+      gap: $spacing-xl;
+      background: rgba($color-neutral-0, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: $z-modal;
+
+      &.is-open {
+        display: flex;
+        animation: fadeIn 0.3s ease;
+      }
+    }
+  }
+
+  &__nav-link {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-neutral-500;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-md;
+    transition: color $transition-fast, background $transition-fast;
+    position: relative;
+
+    &:hover {
+      color: $color-primary-600;
+      background: $color-primary-50;
+    }
+
+    &--active {
+      color: $color-primary-600;
+      font-weight: $font-weight-semibold;
+    }
+
+    @include respond-below('md') {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: $spacing-sm;
+    z-index: $z-modal + 1;
+
+    @include respond-below('md') {
+      display: flex;
+    }
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: $color-neutral-700;
+      border-radius: $radius-full;
+      transition: transform $transition-base, opacity $transition-fast;
+    }
+
+    &.is-active {
+      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; }
+      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+  }
+}
