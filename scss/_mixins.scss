@@ -59,10 +59,10 @@
   font-weight: $weight;
   line-height: $line-height-tight;
   letter-spacing: -0.02em;
-  color: $color-neutral-0;
+  color: $color-neutral-900;
 }
 
-@mixin body-text($size: $font-size-base, $color: $color-neutral-300) {
+@mixin body-text($size: $font-size-base, $color: $color-neutral-600) {
   font-family: $font-primary;
   font-size: $size;
   font-weight: $font-weight-regular;
@@ -71,23 +71,25 @@
 }
 
 // ── Componentes ──
-@mixin glass($bg-opacity: 0) {
-  // En estilo Radian el "glass" es solo un bloque sólido o transparente
-  background: transparent;
-  border: none;
-}
-
 @mixin card($padding: $spacing-xl) {
   background: $color-neutral-0;
-  border: 1px solid $color-neutral-200;
-  border-radius: $radius-md;
+  border-radius: $radius-xl;
   padding: $padding;
-  box-shadow: none;
-  transition: border-color $transition-base;
+  box-shadow: $shadow-sm;
+  border: 1px solid $color-neutral-200;
+  transition: box-shadow $transition-base, transform $transition-base, border-color $transition-base;
 
   &:hover {
-    border-color: $color-neutral-400;
+    box-shadow: $shadow-lg;
+    transform: translateY(-2px);
+    border-color: $color-neutral-300;
   }
+}
+
+@mixin glass($bg-opacity: 0.85) {
+  background: rgba(255, 255, 255, $bg-opacity);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 @mixin badge($bg, $color) {
@@ -110,22 +112,24 @@
   font-family: $font-primary;
   font-size: $font-size-base;
   color: $color-neutral-900;
-  background: transparent;
-  border: 1px solid $color-neutral-300;
-  border-radius: $radius-sm;
+  background: $color-neutral-0;
+  border: 2px solid $color-neutral-200;
+  border-radius: $radius-lg;
   outline: none;
-  transition: border-color $transition-fast;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
 
   &::placeholder {
     color: $color-neutral-400;
   }
 
   &:focus {
-    border-color: $color-neutral-900;
+    border-color: $color-primary-400;
+    box-shadow: 0 0 0 4px rgba($color-primary-400, 0.15);
   }
 
   &.form-group__input--error {
     border-color: $color-danger;
+    box-shadow: 0 0 0 4px rgba($color-danger, 0.1);
   }
 }
 

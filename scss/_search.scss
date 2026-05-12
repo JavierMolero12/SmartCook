@@ -4,8 +4,8 @@
 
 .search {
   padding: $spacing-4xl 0;
-  position: relative;
-  z-index: 1;
+  background: $color-neutral-0;
+  border-top: 1px solid $color-neutral-100;
 
   &__container {
     @include container;
@@ -17,19 +17,14 @@
   }
 
   &__label {
+    @include badge($color-accent-50, $color-accent-700);
     font-size: $font-size-xs;
-    border-bottom: 1px solid $color-accent-terracotta;
-    color: $color-accent-terracotta;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    padding-bottom: $spacing-xs;
+    border: 1px solid $color-accent-200;
     margin-bottom: $spacing-md;
-    display: inline-block;
   }
 
   &__title {
     @include heading($font-size-3xl);
-    color: $color-neutral-900;
     margin-bottom: $spacing-md;
 
     @include respond-below('md') {
@@ -38,14 +33,8 @@
   }
 
   &__description {
-    @include body-text($font-size-md, $color-neutral-600);
+    @include body-text($font-size-md, $color-neutral-500);
     max-width: 550px;
-    margin-inline: auto;
-  }
-
-  &__form {
-    @include card;
-    max-width: 900px;
     margin-inline: auto;
   }
 
@@ -83,7 +72,7 @@
     gap: $spacing-sm;
     font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
-    color: $color-neutral-900;
+    color: $color-neutral-700;
   }
 
   &__icon {
@@ -125,9 +114,9 @@
     right: 0;
     z-index: $z-dropdown;
     background: $color-neutral-0;
-    border: 1px solid $color-border-light;
-    border-radius: 0;
-    box-shadow: $shadow-md;
+    border: 1px solid $color-neutral-200;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
     max-height: 200px;
     overflow-y: auto;
     display: none;
@@ -143,12 +132,11 @@
     padding: $spacing-sm $spacing-lg;
     cursor: pointer;
     font-size: $font-size-sm;
-    color: $color-neutral-900;
     transition: background $transition-fast;
 
     &:hover {
-      background: $color-neutral-100;
-      color: $color-neutral-900;
+      background: $color-primary-50;
+      color: $color-primary-700;
     }
   }
 
@@ -166,22 +154,21 @@
     font-size: $font-size-sm;
     color: $color-neutral-600;
     padding: $spacing-sm $spacing-md;
-    border-radius: $radius-sm;
-    border: 1px solid $color-border-light;
-    background: transparent;
+    border-radius: $radius-lg;
+    border: 2px solid $color-neutral-200;
     transition: border-color $transition-fast, background $transition-fast, color $transition-fast;
 
     &:hover {
-      border-color: $color-neutral-400;
-      background: $color-neutral-50;
+      border-color: $color-primary-300;
+      background: $color-primary-50;
     }
 
     input {
       display: none;
 
       &:checked + .form-group__radio-custom {
-        border-color: $color-neutral-900;
-        background: $color-neutral-900;
+        border-color: $color-primary-500;
+        background: $color-primary-500;
 
         &::after {
           transform: scale(1);
@@ -189,9 +176,14 @@
       }
 
       &:checked ~ span:last-child {
-        color: $color-neutral-900;
+        color: $color-primary-700;
         font-weight: $font-weight-medium;
       }
+    }
+
+    input:checked ~ & {
+      border-color: $color-primary-400;
+      background: $color-primary-50;
     }
   }
 
@@ -218,8 +210,8 @@
 
 // Estilo del radio padre cuando está seleccionado
 .form-group__radio:has(input:checked) {
-  border-color: $color-neutral-900;
-  background: $color-neutral-50;
+  border-color: $color-primary-400;
+  background: $color-primary-50;
 }
 
 // ── Componente: Botones ──
@@ -229,28 +221,26 @@
   justify-content: center;
   gap: $spacing-sm;
   padding: $spacing-md $spacing-2xl;
-  font-weight: $font-weight-regular;
+  font-weight: $font-weight-semibold;
   font-size: $font-size-base;
-  border: 1px solid $color-neutral-900;
-  border-radius: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  border-radius: $radius-full;
   transition: all $transition-base;
   position: relative;
   overflow: hidden;
 
   &--primary {
-    background: transparent;
-    color: $color-neutral-900;
+    background: linear-gradient(135deg, $color-primary-500, $color-primary-600);
+    color: $color-neutral-0;
+    box-shadow: 0 4px 15px rgba($color-primary-500, 0.3);
 
     &:hover {
-      background: $color-neutral-900;
-      color: $color-neutral-0;
+      box-shadow: 0 6px 25px rgba($color-primary-500, 0.45);
       transform: translateY(-2px);
     }
 
     &:active {
       transform: translateY(0);
+      box-shadow: 0 2px 10px rgba($color-primary-500, 0.3);
     }
 
     &:disabled {
@@ -261,26 +251,14 @@
     }
   }
 
-  &--secondary {
-    background: transparent;
-    color: $color-neutral-600;
-    border-color: $color-border-light;
-
-    &:hover {
-      background: $color-neutral-100;
-      color: $color-neutral-900;
-      border-color: $color-neutral-900;
-    }
-  }
-
   &--ghost {
     background: transparent;
-    color: $color-neutral-600;
-    border: 1px solid $color-border-light;
+    color: $color-neutral-500;
+    border: 2px solid $color-neutral-200;
 
     &:hover {
-      border-color: $color-neutral-900;
-      color: $color-neutral-900;
+      border-color: $color-neutral-400;
+      color: $color-neutral-700;
       background: $color-neutral-50;
     }
   }

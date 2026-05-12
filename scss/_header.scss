@@ -11,14 +11,11 @@
   padding: $spacing-md 0;
   transition: background $transition-base, box-shadow $transition-base, padding $transition-base;
 
-  background: transparent;
-
   &--scrolled {
-    background: rgba(250, 249, 246, 0.98);
-    backdrop-filter: blur(10px);
-    padding: $spacing-sm 0;
-    border-bottom: 1px solid $color-border-light;
+    @include glass(0.92);
     box-shadow: $shadow-sm;
+    padding: $spacing-sm 0;
+    border-bottom: 1px solid rgba($color-neutral-200, 0.5);
   }
 
   &__container {
@@ -50,14 +47,14 @@
   }
 
   &__logo-accent {
-    color: $color-accent-terracotta;
+    color: $color-primary-500;
   }
 
   &__nav {
     display: flex;
     gap: $spacing-lg;
 
-      @include respond-below('md') {
+    @include respond-below('md') {
       display: none;
       position: fixed;
       top: 0;
@@ -67,7 +64,8 @@
       @include flex-center;
       flex-direction: column;
       gap: $spacing-xl;
-      background: $color-neutral-0;
+      background: rgba($color-neutral-0, 0.97);
+      backdrop-filter: blur(20px);
       z-index: $z-modal;
 
       &.is-open {
@@ -78,41 +76,22 @@
   }
 
   &__nav-link {
-    font-family: $font-primary;
     font-size: $font-size-sm;
-    font-weight: $font-weight-regular;
-    color: $color-neutral-600;
+    font-weight: $font-weight-medium;
+    color: $color-neutral-500;
     padding: $spacing-xs $spacing-sm;
-    border-radius: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    transition: color $transition-fast;
+    border-radius: $radius-md;
+    transition: color $transition-fast, background $transition-fast;
     position: relative;
 
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 1px;
-      background: $color-accent-terracotta;
-      transition: width $transition-base;
-    }
-
     &:hover {
-      color: $color-neutral-900;
-      &::after {
-        width: 100%;
-      }
+      color: $color-primary-600;
+      background: $color-primary-50;
     }
 
     &--active {
-      color: $color-neutral-900;
-      &::after {
-        width: 100%;
-      }
+      color: $color-primary-600;
+      font-weight: $font-weight-semibold;
     }
 
     @include respond-below('md') {
@@ -135,7 +114,7 @@
       display: block;
       width: 24px;
       height: 2px;
-      background: $color-neutral-900;
+      background: $color-neutral-700;
       border-radius: $radius-full;
       transition: transform $transition-base, opacity $transition-fast;
     }

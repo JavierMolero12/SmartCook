@@ -8,11 +8,16 @@
     <meta name="author" content="Javier Molero">
     <title>SmartCook — Recetas Inteligentes</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
     <!-- Estilos compilados -->
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+
     <!-- ═══════════════════════════════════════════ -->
     <!-- HEADER / NAVEGACIÓN                         -->
     <!-- ═══════════════════════════════════════════ -->
@@ -39,14 +44,16 @@
     <section class="hero" id="hero">
         <div class="hero__background">
             <div class="hero__gradient"></div>
+            <div class="hero__particles" id="particles"></div>
         </div>
         <div class="hero__content">
-            <span class="hero__badge">Smart Selection — 2026</span>
+            <span class="hero__badge">🧠 Recomendación Inteligente</span>
             <h1 class="hero__title">
-                Art of <span class="hero__title-highlight">Cooking</span>
+                Descubre qué <span class="hero__title-highlight">cocinar</span> hoy
             </h1>
             <p class="hero__subtitle">
-                Elegancia y precisión en cada receta. Nuestro algoritmo cura la mejor selección gastronómica basada en tus ingredientes.
+                Introduce tus ingredientes y preferencias. Nuestro algoritmo analizará cientos de recetas
+                reales y te recomendará la opción perfecta para ti.
             </p>
             <a href="#search-section" class="hero__cta">
                 <span>Empezar a buscar</span>
@@ -74,7 +81,7 @@
     <!-- ═══════════════════════════════════════════ -->
     <!-- SECCIÓN DE BÚSQUEDA                         -->
     <!-- ═══════════════════════════════════════════ -->
-    <section class="search fade-in-section" id="search-section">
+    <section class="search" id="search-section">
         <div class="search__container">
             <div class="search__header">
                 <span class="search__label">Paso 1</span>
@@ -204,7 +211,7 @@
     <!-- ═══════════════════════════════════════════ -->
     <!-- SECCIÓN DE RESULTADOS                       -->
     <!-- ═══════════════════════════════════════════ -->
-    <section class="results fade-in-section" id="results-section" aria-live="polite">
+    <section class="results" id="results-section" aria-live="polite">
         <div class="results__container">
             <div class="results__header">
                 <div>
@@ -239,7 +246,7 @@
     <!-- ═══════════════════════════════════════════ -->
     <!-- SECCIÓN DE RECOMENDACIÓN FINAL              -->
     <!-- ═══════════════════════════════════════════ -->
-    <section class="recommendation fade-in-section" id="recommendation-section" aria-live="polite">
+    <section class="recommendation" id="recommendation-section" aria-live="polite">
         <div class="recommendation__container">
             <div class="recommendation__header">
                 <span class="recommendation__label">Paso 3</span>

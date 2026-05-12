@@ -20,14 +20,12 @@ body {
   font-size: $font-size-base;
   font-weight: $font-weight-regular;
   line-height: $line-height-normal;
-  color: $color-neutral-900;
-  background: $color-neutral-0;
+  color: $color-neutral-700;
+  background: $color-neutral-50;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
-
-// Altaloma-style clean base
 
 img {
   max-width: 100%;
@@ -61,8 +59,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::selection {
-  background: $color-accent-terracotta;
-  color: $color-neutral-0;
+  background: rgba($color-primary-400, 0.25);
+  color: $color-neutral-900;
 }
 
 // ── Utilidades Globales ──
@@ -72,16 +70,4 @@ h1, h2, h3, h4, h5, h6 {
 
 [hidden] {
   display: none !important;
-}
-
-// ── Scroll fade-in animation ──
-.fade-in-section {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-
-  &.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
