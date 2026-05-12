@@ -52,8 +52,10 @@
 
   &__title {
     @include heading($font-size-4xl);
+    color: #1a1918 !important;
     margin-bottom: $spacing-lg;
     animation: fadeInUp 0.8s ease-out 0.3s backwards;
+    line-height: 1.2;
 
     @include respond-below('md') {
       font-size: $font-size-3xl;
