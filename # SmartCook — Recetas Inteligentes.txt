@@ -1,0 +1,26 @@
+# SmartCook — Recetas Inteligentes
+
+[🍳
+                SmartCook](https://javiermolero12.github.io/SmartCook/)
+[Buscar](https://javiermolero12.github.io/SmartCook/#search-section)
+[Resultados](https://javiermolero12.github.io/SmartCook/#results-section)
+[Recomendación](https://javiermolero12.github.io/SmartCook/#recommendation-section)
+
+# Descubre qué cocinar hoy
+Introduce tus ingredientes y preferencias. Nuestro algoritmo analizará cientos de recetas reales y te recomendará la opción perfecta para ti.
+[Empezar a buscar](https://javiermolero12.github.io/SmartCook/#search-section)
+
+## Define tus criterios
+Cuantos más criterios introduzcas, más precisa será la recomendación. Como mínimo, indica un ingrediente principal.
+Analizando recetas...
+Consultando TheMealDB
+
+## Resultados del análisis
+
+### No se encontraron recetas
+Prueba con otros criterios de búsqueda o un ingrediente diferente.
+
+## Nuestra Recomendación
+Tu asistente inteligente de cocina
+Datos proporcionados por [TheMealDB](https://www.themealdb.com/)
+Javier Molero — DAW Recuperación 2026
