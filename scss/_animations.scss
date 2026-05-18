@@ -1,7 +1,11 @@
-// ═══════════════════════════════════════════════════════════════
-// SMARTCOOK — ANIMACIONES GLOBALES
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — ANIMACIONES GLOBALES & KEYFRAMES (SASS)
+   Define todas las animaciones interactivas, cargadores, barras de
+   puntuación, shimmer y partículas flotantes.
+   ═══════════════════════════════════════════════════════════════ */
 
+// ── Entrada Ascendente Suave (Fade In Up) ──
+// Eleva el elemento desde abajo mientras realiza un desvanecimiento opaco.
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -13,6 +17,8 @@
   }
 }
 
+// ── Entrada Descendente Suave (Fade In Down) ──
+// Usada en el badge de cabecera y el hero para crear flujos de lectura de arriba a abajo.
 @keyframes fadeInDown {
   from {
     opacity: 0;
@@ -24,11 +30,15 @@
   }
 }
 
+// ── Desvanecimiento Estándar (Fade In) ──
+// Opacidad pura de 0 a 100% para modales y menús móviles de pantalla completa.
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
+// ── Escalado de Entrada Suave (Scale In) ──
+// Agranda sutilmente el elemento para dar sensación de acercamiento o foco.
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -40,6 +50,7 @@
   }
 }
 
+// ── Entrada Desplazada por la Izquierda (Slide In Left) ──
 @keyframes slideInLeft {
   from {
     opacity: 0;
@@ -51,6 +62,7 @@
   }
 }
 
+// ── Entrada Desplazada por la Derecha (Slide In Right) ──
 @keyframes slideInRight {
   from {
     opacity: 0;
@@ -62,26 +74,36 @@
   }
 }
 
+// ── Latido / Pulso Interactivo (Pulse) ──
+// Efecto sutil de respiración para llamar la atención en la tarjeta recomendada.
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.05); }
 }
 
+// ── Efecto de Brillo de Carga (Shimmer) ──
+// Desplazamiento horizontal de fondo degradado imitando reflejos de carga de datos.
 @keyframes shimmer {
   0%   { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
 
+// ── Giro de 360 Grados (Spin) ──
+// Animación infinita para el círculo del cargador (loader overlay y botón de buscar).
 @keyframes spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
 
+// ── Flotamiento Suave (Float) ──
+// Desplazamiento vertical de vaivén. Usado para animar el emoji en la vista vacía.
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50%      { transform: translateY(-10px); }
 }
 
+// ── Rebote de Impacto (Bounce In) ──
+// Efecto elástico ideal para el círculo de puntuación gigante de la receta recomendada.
 @keyframes bounceIn {
   0%   { transform: scale(0.3); opacity: 0; }
   50%  { transform: scale(1.05); }
@@ -89,17 +111,22 @@
   100% { transform: scale(1); opacity: 1; }
 }
 
+// ── Llenado de Barra de Progreso (Progress Bar) ──
+// Crece horizontalmente de 0 a 100%. Mapeada al valor real del score calculado.
 @keyframes progressBar {
   from { width: 0%; }
   to   { width: 100%; }
 }
 
+// ── Resplandor Flotante de Fondo (Glow) ──
+// Cambios cíclicos de sombra de caja para crear un efecto de halo brillante de neón.
 @keyframes glow {
   0%, 100% { box-shadow: 0 0 5px rgba($color-primary-400, 0.3); }
   50%      { box-shadow: 0 0 20px rgba($color-primary-400, 0.6); }
 }
 
-// ── Clase utilitaria para animar elementos al entrar en viewport ──
+// ── Clase utilitaria para animar elementos al entrar en el viewport (Scroll Reveal) ──
+// Integrado con JavaScript si se desea automatizar el reveal de elementos al bajar la página.
 .animate-on-scroll {
   opacity: 0;
   transform: translateY(20px);

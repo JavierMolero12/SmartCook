@@ -8,30 +8,36 @@
     <meta name="author" content="Javier Molero">
     <title>SmartCook — Recetas Inteligentes</title>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Importación de tipografías premium ('Outfit' para UI y 'DM Serif Display' para headings elegantes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
 
-    <!-- Estilos compilados -->
+    <!-- Estilos compilados de la aplicación (CSS Vanilla estructurado con variables semánticas) -->
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
     <!-- ═══════════════════════════════════════════ -->
-    <!-- HEADER / NAVEGACIÓN                         -->
+    <!-- HEADER / NAVEGACIÓN PRINCIPAL               -->
     <!-- ═══════════════════════════════════════════ -->
+    <!-- Cabecera pegajosa (sticky) flotante que reacciona al scroll mediante js/main.js -->
     <header class="header" id="header">
         <div class="header__container">
+            <!-- Logotipo de la SPA con emoji de cocina -->
             <a href="#" class="header__logo">
                 <span class="header__logo-icon">🍳</span>
                 <span class="header__logo-text">Smart<span class="header__logo-accent">Cook</span></span>
             </a>
+            
+            <!-- Navegación interna con scroll suave enlazado a las secciones de la página -->
             <nav class="header__nav">
                 <a href="#search-section" class="header__nav-link header__nav-link--active">Buscar</a>
                 <a href="#results-section" class="header__nav-link">Resultados</a>
                 <a href="#recommendation-section" class="header__nav-link">Recomendación</a>
             </nav>
+            
+            <!-- Botón hamburguesa móvil de 3 líneas que muta a aspa (X) al hacer tap -->
             <button class="header__menu-toggle" id="menu-toggle" aria-label="Abrir menú">
                 <span></span><span></span><span></span>
             </button>
@@ -39,11 +45,13 @@
     </header>
 
     <!-- ═══════════════════════════════════════════ -->
-    <!-- HERO SECTION                                -->
+    <!-- HERO SECTION (Sección de Bienvenida)        -->
     <!-- ═══════════════════════════════════════════ -->
+    <!-- Presentación interactiva y animada con partículas flotantes de comida en segundo plano -->
     <section class="hero" id="hero">
         <div class="hero__background">
             <div class="hero__gradient"></div>
+            <!-- Div contenedor donde js/main.js inyectará dinámicamente emojis flotantes -->
             <div class="hero__particles" id="particles"></div>
         </div>
         <div class="hero__content">
@@ -61,6 +69,8 @@
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
             </a>
+            
+            <!-- Bloque de estadísticas premium con valores rápidos -->
             <div class="hero__stats">
                 <div class="hero__stat">
                     <span class="hero__stat-number" id="stat-recipes">300+</span>
@@ -79,8 +89,9 @@
     </section>
 
     <!-- ═══════════════════════════════════════════ -->
-    <!-- SECCIÓN DE BÚSQUEDA                         -->
+    <!-- SECCIÓN DE BÚSQUEDA Y FILTRADO             -->
     <!-- ═══════════════════════════════════════════ -->
+    <!-- Formulario interactivo que recopila los parámetros que alimentan al motor de scoring -->
     <section class="search" id="search-section">
         <div class="search__container">
             <div class="search__header">
@@ -92,9 +103,10 @@
                 </p>
             </div>
 
+            <!-- Formulario con validación personalizada desactivando la nativa del navegador (novalidate) -->
             <form class="search__form" id="search-form" novalidate>
                 <div class="search__form-grid">
-                    <!-- Ingrediente Principal -->
+                    <!-- Grupo 1: Ingrediente Principal con panel de autocompletado interactivo -->
                     <div class="form-group" id="group-ingredient">
                         <label class="form-group__label" for="ingredient">
                             <span class="form-group__icon">🥩</span>
@@ -109,11 +121,13 @@
                             autocomplete="off"
                             required
                         >
+                        <!-- Mensaje de error inyectado dinámicamente por js/main.js -->
                         <span class="form-group__error" id="error-ingredient"></span>
+                        <!-- Menú flotante absoluto de autocompletado poblado por js/main.js -->
                         <div class="form-group__suggestions" id="suggestions-ingredient"></div>
                     </div>
 
-                    <!-- Tipo de Cocina (Área) -->
+                    <!-- Grupo 2: Tipo de Cocina / Área Geográfica (Poblado dinámicamente desde TheMealDB) -->
                     <div class="form-group" id="group-area">
                         <label class="form-group__label" for="area">
                             <span class="form-group__icon">🌍</span>
@@ -124,7 +138,7 @@
                         </select>
                     </div>
 
-                    <!-- Categoría -->
+                    <!-- Grupo 3: Categoría del plato (Poblado dinámicamente desde TheMealDB) -->
                     <div class="form-group" id="group-category">
                         <label class="form-group__label" for="category">
                             <span class="form-group__icon">📂</span>
@@ -135,7 +149,7 @@
                         </select>
                     </div>
 
-                    <!-- Máximo de ingredientes -->
+                    <!-- Grupo 4: Límite máximo de ingredientes tolerados -->
                     <div class="form-group" id="group-max-ingredients">
                         <label class="form-group__label" for="max-ingredients">
                             <span class="form-group__icon">📊</span>
@@ -150,10 +164,11 @@
                             min="2"
                             max="30"
                         >
+                        <!-- Mensaje de error de rango inyectado dinámicamente por js/main.js -->
                         <span class="form-group__error" id="error-max-ingredients"></span>
                     </div>
 
-                    <!-- Preferencia por simplicidad -->
+                    <!-- Grupo 5: Preferencia por simplicidad culinaria (Opciones Radio de ancho completo) -->
                     <div class="form-group form-group--full" id="group-simplicity">
                         <label class="form-group__label">
                             <span class="form-group__icon">⚡</span>
@@ -184,6 +199,7 @@
                     </div>
                 </div>
 
+                <!-- Botones de Acción: Buscar (con loader CSS en segundo plano) y Resetear -->
                 <div class="search__actions">
                     <button type="submit" class="btn btn--primary" id="btn-search">
                         <span class="btn__text">Buscar recetas</span>
@@ -198,27 +214,32 @@
     </section>
 
     <!-- ═══════════════════════════════════════════ -->
-    <!-- LOADING OVERLAY                             -->
+    <!-- PANTALLA DE CARGA (LOADING OVERLAY)        -->
     <!-- ═══════════════════════════════════════════ -->
+    <!-- Contenedor flotante que bloquea la interacción en pantalla durante peticiones complejas de red -->
     <div class="loader-overlay" id="loader-overlay" aria-hidden="true">
         <div class="loader-overlay__content">
             <div class="loader-overlay__spinner"></div>
             <p class="loader-overlay__text">Analizando recetas...</p>
+            <!-- Subtexto reactivo que detalla la fase actual de la búsqueda en tiempo real -->
             <p class="loader-overlay__subtext" id="loader-status">Consultando TheMealDB</p>
         </div>
     </div>
 
     <!-- ═══════════════════════════════════════════ -->
-    <!-- SECCIÓN DE RESULTADOS                       -->
+    <!-- SECCIÓN DE RESULTADOS GENERALES             -->
     <!-- ═══════════════════════════════════════════ -->
+    <!-- Cuadrícula interactiva que muestra el listado general de recetas evaluadas por el algoritmo -->
     <section class="results" id="results-section" aria-live="polite">
         <div class="results__container">
             <div class="results__header">
                 <div>
                     <span class="results__label">Paso 2</span>
                     <h2 class="results__title">Resultados del análisis</h2>
+                    <!-- Párrafo que resume numéricamente la clasificación (Muy Recomendable, etc.) -->
                     <p class="results__summary" id="results-summary"></p>
                 </div>
+                <!-- Selector interactivo para reordenar dinámicamente las tarjetas inyectadas -->
                 <div class="results__sort">
                     <label for="sort-select" class="results__sort-label">Ordenar por:</label>
                     <select id="sort-select" class="form-group__select form-group__select--small">
@@ -231,10 +252,12 @@
                 </div>
             </div>
 
+            <!-- Div destino donde js/ui.js inyectará dinámicamente los componentes <article> de las recetas -->
             <div class="results__grid" id="results-grid">
                 <!-- Las tarjetas de receta se inyectan aquí dinámicamente -->
             </div>
 
+            <!-- Bloque de error amigable visible solo si no hay recetas coincidentes -->
             <div class="results__empty" id="results-empty" hidden>
                 <span class="results__empty-icon">🍽️</span>
                 <h3>No se encontraron recetas</h3>
@@ -244,8 +267,9 @@
     </section>
 
     <!-- ═══════════════════════════════════════════ -->
-    <!-- SECCIÓN DE RECOMENDACIÓN FINAL              -->
+    <!-- SECCIÓN DE RECOMENDACIÓN FINAL (TOP 1)      -->
     <!-- ═══════════════════════════════════════════ -->
+    <!-- Desglose pormenorizado y detallado de la receta número uno clasificada por el algoritmo -->
     <section class="recommendation" id="recommendation-section" aria-live="polite">
         <div class="recommendation__container">
             <div class="recommendation__header">
@@ -253,6 +277,7 @@
                 <h2 class="recommendation__title">Nuestra Recomendación</h2>
             </div>
 
+            <!-- Div contenedor donde se inyecta el desglose completo (Ingredientes con cantidades e instrucciones) -->
             <div class="recommendation__card" id="recommendation-card">
                 <!-- Contenido inyectado dinámicamente -->
             </div>
@@ -260,7 +285,7 @@
     </section>
 
     <!-- ═══════════════════════════════════════════ -->
-    <!-- FOOTER                                      -->
+    <!-- FOOTER (Pie de página)                      -->
     <!-- ═══════════════════════════════════════════ -->
     <footer class="footer">
         <div class="footer__container">
@@ -275,7 +300,7 @@
         </div>
     </footer>
 
-    <!-- JS Principal -->
+    <!-- Script modular principal que arranca y coordina toda la Single Page Application -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

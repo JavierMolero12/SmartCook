@@ -1,8 +1,12 @@
-// ═══════════════════════════════════════════════════════════════
-// SMARTCOOK — MIXINS REUTILIZABLES
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — MIXINS REUTILIZABLES (SASS)
+   Contiene mixins de responsive design, posicionamiento de cajas,
+   definición tipográfica, tarjetas avanzadas, y animaciones de stagger.
+   ═══════════════════════════════════════════════════════════════ */
 
-// ── Responsive Breakpoints ──
+// ── Responsive Breakpoints (Media Queries Móviles y de Escritorio) ──
+// Permite aplicar estilos condicionales basados en el ancho mínimo del dispositivo.
+// Ejemplo de uso: @include respond-to('md') { grid-template-columns: repeat(2, 1fr); }
 @mixin respond-to($breakpoint) {
   @if $breakpoint == 'sm' {
     @media (min-width: $breakpoint-sm) { @content; }
@@ -17,6 +21,7 @@
   }
 }
 
+// Media Queries inversos (ancho máximo) para estilos que solo se aplican en móviles/tablets.
 @mixin respond-below($breakpoint) {
   @if $breakpoint == 'sm' {
     @media (max-width: ($breakpoint-sm - 1px)) { @content; }
@@ -27,41 +32,47 @@
   }
 }
 
-// ── Layout ──
+// ── Layout & Posicionamiento en Bloque ──
+// Define la rejilla centralizada de la aplicación con un ancho máximo óptimo.
 @mixin container {
   width: 100%;
   max-width: $container-max-width;
-  margin-inline: auto;
+  margin-inline: auto;          // Centrado horizontal moderno compatible con flujos RTL
   padding-inline: $container-padding;
 }
 
+// Atajo para cajas Flexbox perfectamente centradas en ambos ejes.
 @mixin flex-center {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+// Atajo Flexbox para distribución espacial de elementos (p. ej., cabeceras de tarjetas).
 @mixin flex-between {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
+// Atajo para flujos flexibles verticales (columnas).
 @mixin flex-col {
   display: flex;
   flex-direction: column;
 }
 
-// ── Tipografía ──
+// ── Tipografía Avanzada ──
+// Aplica estilos consistentes para títulos usando la fuente Serif Display de SmartCook.
 @mixin heading($size, $weight: $font-weight-bold) {
   font-family: $font-display;
   font-size: $size;
   font-weight: $weight;
   line-height: $line-height-tight;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.02em;        // Reducción sutil del espacio entre letras para fuentes Display
   color: $color-neutral-900;
 }
 
+// Estructura de fuentes e interlineado para textos generales y párrafos descriptivos.
 @mixin body-text($size: $font-size-base, $color: $color-neutral-600) {
   font-family: $font-primary;
   font-size: $size;
@@ -70,7 +81,8 @@
   color: $color;
 }
 
-// ── Componentes ──
+// ── Componentes de Interfaz Estándar ──
+// Genera el aspecto y la sombra por defecto de una tarjeta interactiva, con transición al hover.
 @mixin card($padding: $spacing-xl) {
   background: $color-neutral-0;
   border-radius: $radius-xl;
@@ -79,6 +91,7 @@
   border: 1px solid $color-neutral-200;
   transition: box-shadow $transition-base, transform $transition-base, border-color $transition-base;
 
+  // Efecto dinámico de elevación cuando el usuario pasa el ratón por encima
   &:hover {
     box-shadow: $shadow-lg;
     transform: translateY(-2px);
@@ -86,12 +99,14 @@
   }
 }
 
+// Efecto translúcido premium imitando cristales desenfocados (Glassmorphism)
 @mixin glass($bg-opacity: 0.85) {
   background: rgba(255, 255, 255, $bg-opacity);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); // Soporte extendido para Safari en iOS
 }
 
+// Genera etiquetas ovaladas informativas (badges) de forma rápida con iconos o textos
 @mixin badge($bg, $color) {
   display: inline-flex;
   align-items: center;
@@ -106,6 +121,7 @@
   color: $color;
 }
 
+// Estilos centrales, bordes, sombras y focus para inputs de formulario de búsqueda y selects
 @mixin input-base {
   width: 100%;
   padding: $spacing-md $spacing-lg;
@@ -122,24 +138,29 @@
     color: $color-neutral-400;
   }
 
+  // Focus verde brillante cuando el usuario está escribiendo
   &:focus {
     border-color: $color-primary-400;
     box-shadow: 0 0 0 4px rgba($color-primary-400, 0.15);
   }
 
+  // Estado de validación errónea (borde rojo y halo de error)
   &.form-group__input--error {
     border-color: $color-danger;
     box-shadow: 0 0 0 4px rgba($color-danger, 0.1);
   }
 }
 
-// ── Animaciones ──
+// ── Animaciones y Transiciones de Carga ──
+// Entrada suave del elemento con desplazamiento vertical ascendente (Slide Up)
 @mixin fade-in($duration: 0.5s, $delay: 0s) {
   opacity: 0;
   transform: translateY(20px);
   animation: fadeInUp $duration cubic-bezier(0.4, 0, 0.2, 1) $delay forwards;
 }
 
+// Bucle para añadir retrasos incrementales (stagger) a elementos hijos secuenciales
+// Permite que las tarjetas de receta aparezcan una tras otra con un efecto dinámico de cascada.
 @mixin stagger-children($base-delay: 0.05s) {
   @for $i from 1 through 20 {
     &:nth-child(#{$i}) {
@@ -148,7 +169,8 @@
   }
 }
 
-// ── Utilidades ──
+// ── Utilidades de Presentación de Texto ──
+// Trunca el texto añadiendo puntos suspensivos (...) a partir de una o múltiples líneas.
 @mixin truncate($lines: 1) {
   @if $lines == 1 {
     overflow: hidden;
@@ -162,6 +184,7 @@
   }
 }
 
+// Oculta visualmente un elemento manteniendo su accesibilidad para lectores de pantalla.
 @mixin visually-hidden {
   position: absolute;
   width: 1px;
@@ -174,6 +197,7 @@
   border: 0;
 }
 
+// Barra de desplazamiento minimalista personalizada para cajas con scroll
 @mixin scrollbar-thin {
   &::-webkit-scrollbar {
     width: 6px;

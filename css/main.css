@@ -1,4 +1,25 @@
 @charset "UTF-8";
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — ARCHIVO PRINCIPAL (ENTRYPOINT SCSS)
+   Este es el punto de entrada centralizador que orquesta la carga
+   y compilación de todos los parciales de hojas de estilo SASS.
+   Mantiene el orden lógico de dependencias para asegurar la cascada.
+   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — DESIGN TOKENS & VARIABLES
+   Paleta orgánica estructurada: verdes de base y naranjas de acento
+   Este archivo contiene todas las variables de marca y sistema.
+   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — MIXINS REUTILIZABLES (SASS)
+   Contiene mixins de responsive design, posicionamiento de cajas,
+   definición tipográfica, tarjetas avanzadas, y animaciones de stagger.
+   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — ANIMACIONES GLOBALES & KEYFRAMES (SASS)
+   Define todas las animaciones interactivas, cargadores, barras de
+   puntuación, shimmer y partículas flotantes.
+   ═══════════════════════════════════════════════════════════════ */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -131,6 +152,11 @@
   transform: translateY(0);
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — RESET DE BOX-MODEL Y ESTILOS BASE HTML
+   Establece las reglas fundamentales y consistencia entre navegadores.
+   Configura fuentes por defecto, resets de cajas y barras de scroll.
+   ═══════════════════════════════════════════════════════════════ */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -221,6 +247,11 @@ h1, h2, h3, h4, h5, h6 {
   display: none !important;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: HEADER (CABECERA FLOTANTE)
+   Controla la navegación principal de la SPA, menús colapsables para
+   móvil y los estados dinámicos controlados por scroll en js/main.js
+   ═══════════════════════════════════════════════════════════════ */
 .header {
   position: fixed;
   top: 0;
@@ -347,6 +378,12 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-7px) rotate(-45deg);
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: HERO SECTION (BIENVENIDA PREMIUM)
+   Sección de entrada de la aplicación. Contiene degradados complejos,
+   animaciones de partículas flotantes, badges, títulos ornamentados,
+   llamada a la acción (CTA) y panel de estadísticas del sistema.
+   ═══════════════════════════════════════════════════════════════ */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -514,6 +551,12 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.05em;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: SECCIÓN DE BÚSQUEDA (FORMULARIO)
+   Controla el formulario de filtrado, el campo de autocompletado,
+   los menús desplegables, los radios de simplicidad y los botones de
+   búsqueda con estados de carga (loading) dinámicos.
+   ═══════════════════════════════════════════════════════════════ */
 .search {
   padding: 6rem 0;
   background: #ffffff;
@@ -843,6 +886,12 @@ input:checked ~ .form-group__radio {
   animation: spin 0.7s linear infinite;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: RESULTADOS GENERALES & TARJETAS
+   Controla la presentación del catálogo de recetas analizadas, la
+   ordenación en tiempo real y las tarjetas individuales de recetas
+   con realces de coincidencia y barras dinámicas de puntuación.
+   ═══════════════════════════════════════════════════════════════ */
 .results {
   padding: 6rem 0;
   background: #fafaf9;
@@ -1076,6 +1125,7 @@ input:checked ~ .form-group__radio {
   border-radius: 9999px;
   letter-spacing: 0.05em;
   white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 .recipe-card__image-wrapper {
   position: relative;
@@ -1310,6 +1360,13 @@ input:checked ~ .form-group__radio {
   gap: 0.5rem;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: RECOMENDACIÓN DESTACADA (TOP 1 RECETA)
+   Muestra el desglose pormenorizado y profundo de la mejor receta
+   seleccionada por el algoritmo de scoring. Contiene un círculo gigante
+   de puntuación animado, grillas de ingredientes, justificaciones de
+   desempeño, y botones directos a YouTube y a la fuente original.
+   ═══════════════════════════════════════════════════════════════ */
 .recommendation {
   padding: 6rem 0;
   background: #ffffff;
@@ -1459,6 +1516,7 @@ input:checked ~ .form-group__radio {
   border-radius: 1rem;
   overflow: hidden;
   margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 .reco__image img {
   width: 100%;

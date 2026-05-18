@@ -1,17 +1,27 @@
-// ═══════════════════════════════════════════════════════════════
-// SMARTCOOK — COMPONENTE: RESULTADOS Y TARJETAS DE RECETA
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: RESULTADOS GENERALES & TARJETAS
+   Controla la presentación del catálogo de recetas analizadas, la
+   ordenación en tiempo real y las tarjetas individuales de recetas
+   con realces de coincidencia y barras dinámicas de puntuación.
+   ═══════════════════════════════════════════════════════════════ */
 
 .results {
   padding: $spacing-4xl 0;
   background: $color-neutral-50;
-  display: none;
+  display: none;                         // Oculto por defecto hasta obtener resultados de búsqueda
   min-height: 60vh;
 
-  &.is-visible { display: block; animation: fadeInUp 0.6s ease; }
+  // Clase activa inyectada por JS al terminar con éxito la orquestación
+  &.is-visible {
+    display: block;
+    animation: fadeInUp 0.6s ease;
+  }
 
-  &__container { @include container; }
+  &__container {
+    @include container;
+  }
 
+  // Cabecera del área de resultados (Título + Ordenación)
   &__header {
     @include flex-between;
     flex-wrap: wrap;
@@ -19,6 +29,7 @@
     margin-bottom: $spacing-2xl;
   }
 
+  // Badge verde identificativo de paso ("Paso 2")
   &__label {
     @include badge($color-primary-50, $color-primary-700);
     font-size: $font-size-xs;
@@ -26,131 +37,390 @@
     margin-bottom: $spacing-sm;
   }
 
-  &__title { @include heading($font-size-2xl); margin-bottom: $spacing-sm; }
-  &__summary { @include body-text($font-size-sm, $color-neutral-500); }
+  // Título de la sección
+  &__title {
+    @include heading($font-size-2xl);
+    margin-bottom: $spacing-sm;
+  }
 
-  &__sort { display: flex; align-items: center; gap: $spacing-sm; }
-  &__sort-label { font-size: $font-size-sm; color: $color-neutral-500; white-space: nowrap; }
+  // Resumen reactivo de la clasificación
+  &__summary {
+    @include body-text($font-size-sm, $color-neutral-500);
+  }
 
+  // Selector interactivo para reordenación de tarjetas en el cliente
+  &__sort {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__sort-label {
+    font-size: $font-size-sm;
+    color: $color-neutral-500;
+    white-space: nowrap;
+  }
+
+  // Cuadrícula inteligente adaptativa (Grid CSS)
+  // Calcula dinámicamente columnas de mínimo 340px adaptándose de forma automática sin romper contenedores.
   &__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     gap: $spacing-xl;
-    @include respond-below('sm') { grid-template-columns: 1fr; }
+
+    // Cae a 1 columna pura en dispositivos móviles pequeños
+    @include respond-below('sm') {
+      grid-template-columns: 1fr;
+    }
   }
 
+  // Bloque amigable de "Sin Resultados"
   &__empty {
-    @include flex-col; align-items: center; text-align: center;
-    padding: $spacing-4xl; gap: $spacing-md;
-    &-icon { font-size: 4rem; animation: float 3s ease-in-out infinite; }
-    h3 { @include heading($font-size-xl); }
-    p { @include body-text($font-size-base, $color-neutral-400); }
+    @include flex-col;
+    align-items: center;
+    text-align: center;
+    padding: $spacing-4xl;
+    gap: $spacing-md;
+
+    // Emoji de plato flotante infinito animado
+    &-icon {
+      font-size: 4rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    h3 {
+      @include heading($font-size-xl);
+    }
+
+    p {
+      @include body-text($font-size-base, $color-neutral-400);
+    }
   }
 }
 
-// ── TARJETA DE RECETA ──
+// ── TARJETA DE RECETA INDIVIDUAL (RECIPE CARD) ──
 .recipe-card {
-  @include card($spacing-lg);
+  @include card($spacing-lg);            // Inyecta el marco, paddings y efecto hover de elevación
   @include flex-col;
   overflow: hidden;
-  opacity: 0;
+  opacity: 0;                            // Arranca invisible para permitir animaciones de entrada en cascada
   animation: fadeInUp 0.5s ease forwards;
-  @include stagger-children(0.08s);
+  @include stagger-children(0.08s);      // Retrasos sucesivos para dar efecto de cascada (stagger)
 
+  // MODIFICADORES DE BORDE Y BARRAS SEGÚN EL MOTOR DE SCORING (scoring.js)
+
+  // 1. Tarjeta Muy Recomendable (Verde success)
   &--high {
     border-color: $color-rating-high;
-    .recipe-card__score-bar-fill { background: linear-gradient(90deg, $color-rating-high, #4ade80); }
+    .recipe-card__score-bar-fill {
+      background: linear-gradient(90deg, $color-rating-high, #4ade80);
+    }
   }
+
+  // 2. Tarjeta Aceptable / Intermedia (Naranja warning)
   &--mid {
     border-color: $color-rating-mid;
-    .recipe-card__score-bar-fill { background: linear-gradient(90deg, $color-rating-mid, #fbbf24); }
+    .recipe-card__score-bar-fill {
+      background: linear-gradient(90deg, $color-rating-mid, #fbbf24);
+    }
   }
+
+  // 3. Tarjeta No Recomendable (Grisáceo translúcido para dar menor prioridad visual)
   &--low {
-    border-color: $color-neutral-200; opacity: 0.75;
-    &:hover { opacity: 1; }
-    .recipe-card__score-bar-fill { background: linear-gradient(90deg, $color-rating-low, #f87171); }
+    border-color: $color-neutral-200;
+    opacity: 0.75;
+
+    // Recupera brillo al situar el ratón encima por curiosidad del usuario
+    &:hover {
+      opacity: 1;
+    }
+
+    .recipe-card__score-bar-fill {
+      background: linear-gradient(90deg, $color-rating-low, #f87171);
+    }
   }
 
+  // 4. Tarjeta Número 1 destacada (Borde de Oro y Sombra especial)
   &--top {
-    position: relative; border: 2px solid transparent; background-clip: padding-box;
+    position: relative;
+    border: 2px solid transparent;
+    background-clip: padding-box;        // Previene que el fondo oculte el gradiente exterior del borde
+
+    // Borde de Oro dinámico degradado simulado con pseudo-elemento
     &::before {
-      content: ''; position: absolute; inset: -2px;
+      content: '';
+      position: absolute;
+      inset: -2px;
       border-radius: calc(#{$radius-xl} + 2px);
-      background: $color-gold-border; z-index: -1;
+      background: $color-gold-border;
+      z-index: -1;
     }
+
+    // Badge superior flotante "⭐ TOP RECOMENDACIÓN"
     &::after {
-      content: '⭐ TOP RECOMENDACIÓN'; position: absolute; top: -12px; left: 50%;
-      transform: translateX(-50%); padding: $spacing-xs $spacing-md;
-      background: linear-gradient(135deg, #fbbf24, #f59e0b); color: $color-neutral-0;
-      font-size: $font-size-xs; font-weight: $font-weight-bold;
-      border-radius: $radius-full; letter-spacing: 0.05em; white-space: nowrap;
+      content: '⭐ TOP RECOMENDACIÓN';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: $spacing-xs $spacing-md;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: $color-neutral-0;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      border-radius: $radius-full;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      box-shadow: $shadow-sm;
     }
   }
 
+  // Imagen del plato de cocina
   &__image-wrapper {
-    position: relative; width: calc(100% + #{$spacing-lg} * 2);
-    margin: -#{$spacing-lg} (-#{$spacing-lg}) $spacing-lg; height: 200px; overflow: hidden;
-    img { width: 100%; height: 100%; object-fit: cover; transition: transform $transition-slow; }
-    &:hover img { transform: scale(1.05); }
+    position: relative;
+    width: calc(100% + #{$spacing-lg} * 2);
+    margin: -#{$spacing-lg} (-#{$spacing-lg}) $spacing-lg;
+    height: 200px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-slow;
+    }
+
+    // Efecto interactivo premium de zoom lento en la imagen del plato
+    &:hover img {
+      transform: scale(1.05);
+    }
   }
 
-  &__badges { position: absolute; top: $spacing-md; left: $spacing-md; display: flex; gap: $spacing-xs; flex-wrap: wrap; }
-  &__category-badge { @include badge(rgba(0,0,0,0.6), $color-neutral-0); backdrop-filter: blur(8px); font-size: 0.65rem; }
-  &__area-badge { @include badge(rgba($color-primary-600, 0.85), $color-neutral-0); font-size: 0.65rem; }
+  // Etiquetas informativas flotando sobre la imagen (Categoría y Cocina/Área)
+  &__badges {
+    position: absolute;
+    top: $spacing-md;
+    left: $spacing-md;
+    display: flex;
+    gap: $spacing-xs;
+    flex-wrap: wrap;
+  }
 
-  &__header { @include flex-between; gap: $spacing-sm; margin-bottom: $spacing-sm; }
+  // Badge de categoría (Fondo oscuro translúcido con desenfoque de fondo blur)
+  &__category-badge {
+    @include badge(rgba(0,0,0,0.6), $color-neutral-0);
+    backdrop-filter: blur(8px);
+    font-size: 0.65rem;
+  }
+
+  // Badge de cocina/país de origen (Fondo verde de marca)
+  &__area-badge {
+    @include badge(rgba($color-primary-600, 0.85), $color-neutral-0);
+    font-size: 0.65rem;
+  }
+
+  // Título e indicador de clasificación de la tarjeta
+  &__header {
+    @include flex-between;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+  }
+
+  // Nombre de la receta
   &__name {
-    font-family: $font-display; font-size: $font-size-lg; font-weight: $font-weight-bold;
-    color: $color-neutral-900; line-height: $line-height-tight; @include truncate(2); flex: 1;
+    font-family: $font-display;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-neutral-900;
+    line-height: $line-height-tight;
+    @include truncate(2);                // Limita el título a 2 líneas para evitar distorsiones de grid
+    flex: 1;
   }
 
-  &__classification { flex-shrink: 0; }
+  &__classification {
+    flex-shrink: 0;
+  }
+
+  // Badge cualitativo que acompaña al nombre
   &__classification-badge {
-    padding: $spacing-xs $spacing-sm; border-radius: $radius-full;
-    font-size: $font-size-xs; font-weight: $font-weight-bold;
-    text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
-    &--high { background: $color-rating-high-bg; color: darken($color-rating-high, 10%); border: 1px solid rgba($color-rating-high, 0.3); }
-    &--mid { background: $color-rating-mid-bg; color: darken($color-rating-mid, 10%); border: 1px solid rgba($color-rating-mid, 0.3); }
-    &--low { background: $color-rating-low-bg; color: darken($color-rating-low, 5%); border: 1px solid rgba($color-rating-low, 0.2); }
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+
+    &--high {
+      background: $color-rating-high-bg;
+      color: darken($color-rating-high, 10%);
+      border: 1px solid rgba($color-rating-high, 0.3);
+    }
+
+    &--mid {
+      background: $color-rating-mid-bg;
+      color: darken($color-rating-mid, 10%);
+      border: 1px solid rgba($color-rating-mid, 0.3);
+    }
+
+    &--low {
+      background: $color-rating-low-bg;
+      color: darken($color-rating-low, 5%);
+      border: 1px solid rgba($color-rating-low, 0.2);
+    }
   }
 
-  &__score { margin-bottom: $spacing-md; }
-  &__score-row { @include flex-between; margin-bottom: $spacing-xs; }
-  &__score-label { font-size: $font-size-xs; color: $color-neutral-400; font-weight: $font-weight-medium; text-transform: uppercase; letter-spacing: 0.05em; }
-  &__score-value { font-size: $font-size-sm; font-weight: $font-weight-bold; color: $color-neutral-900; }
-  &__score-bar { height: 6px; background: $color-neutral-100; border-radius: $radius-full; overflow: hidden; }
-  &__score-bar-fill { height: 100%; border-radius: $radius-full; transition: width 1s ease-out; }
+  // Bloque de Puntuación Numérica y Visual (Barra de progreso animada)
+  &__score {
+    margin-bottom: $spacing-md;
+  }
 
-  &__stars { display: flex; gap: 2px; margin-bottom: $spacing-md; }
+  &__score-row {
+    @include flex-between;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__score-label {
+    font-size: $font-size-xs;
+    color: $color-neutral-400;
+    font-weight: $font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__score-value {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $color-neutral-900;
+  }
+
+  // Contenedor de la barra de puntuación
+  &__score-bar {
+    height: 6px;
+    background: $color-neutral-100;
+    border-radius: $radius-full;
+    overflow: hidden;
+  }
+
+  // Relleno animado que crece suavemente al cargar en index.html
+  &__score-bar-fill {
+    height: 100%;
+    border-radius: $radius-full;
+    transition: width 1s ease-out;       // Animación fluida de crecimiento horizontal al inyectar el width
+  }
+
+  // Sistema estético de 5 estrellas
+  &__stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: $spacing-md;
+  }
+
   &__star {
-    font-size: $font-size-md; transition: transform $transition-fast;
-    &--filled { color: #fbbf24; }
-    &--empty { color: $color-neutral-200; }
+    font-size: $font-size-md;
+    transition: transform $transition-fast;
+
+    &--filled {
+      color: #fbbf24;                    // Amarillo oro para estrellas completas
+    }
+
+    &--empty {
+      color: $color-neutral-200;         // Gris claro para estrellas vacías
+    }
   }
 
-  &__info { display: flex; flex-wrap: wrap; gap: $spacing-sm; margin-bottom: $spacing-md; }
-  &__info-tag { @include badge($color-neutral-100, $color-neutral-600); font-size: $font-size-xs; text-transform: none; letter-spacing: 0; }
+  // Etiquetas informativas complementarias (Número de ingredientes, nivel)
+  &__info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
 
-  &__ingredients { margin-bottom: $spacing-md; }
-  &__ingredients-title { font-size: $font-size-xs; font-weight: $font-weight-semibold; color: $color-neutral-500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-sm; }
-  &__ingredients-list { display: flex; flex-wrap: wrap; gap: $spacing-xs; }
+  &__info-tag {
+    @include badge($color-neutral-100, $color-neutral-600);
+    font-size: $font-size-xs;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  // Lista compacta de ingredientes de la tarjeta
+  &__ingredients {
+    margin-bottom: $spacing-md;
+  }
+
+  &__ingredients-title {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-neutral-500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__ingredients-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+  }
+
+  // Ingrediente individual de tarjeta
   &__ingredient {
-    font-size: $font-size-xs; padding: 2px $spacing-sm; background: $color-neutral-50;
-    border: 1px solid $color-neutral-200; border-radius: $radius-full; color: $color-neutral-600;
-    &--match { background: $color-primary-50; border-color: $color-primary-300; color: $color-primary-700; font-weight: $font-weight-medium; }
+    font-size: $font-size-xs;
+    padding: 2px $spacing-sm;
+    background: $color-neutral-50;
+    border: 1px solid $color-neutral-200;
+    border-radius: $radius-full;
+    color: $color-neutral-600;
+
+    // Destacado brillante de coincidencia de ingrediente con la búsqueda del usuario
+    &--match {
+      background: $color-primary-50;
+      border-color: $color-primary-300;
+      color: $color-primary-700;
+      font-weight: $font-weight-medium;
+    }
   }
 
+  // Bloque justificativo personalizado (Redactado dinámicamente en scoring.js)
   &__justification {
-    padding: $spacing-md; background: $color-neutral-50; border-radius: $radius-lg;
-    border-left: 3px solid $color-primary-400; margin-bottom: $spacing-md;
+    padding: $spacing-md;
+    background: $color-neutral-50;
+    border-radius: $radius-lg;
+    border-left: 3px solid $color-primary-400; // Línea indicadora verde
+    margin-bottom: $spacing-md;
   }
-  &__justification-title { font-size: $font-size-xs; font-weight: $font-weight-bold; color: $color-primary-700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-xs; }
-  &__justification-text { font-size: $font-size-sm; color: $color-neutral-600; line-height: $line-height-relaxed; }
 
+  &__justification-title {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-primary-700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__justification-text {
+    font-size: $font-size-sm;
+    color: $color-neutral-600;
+    line-height: $line-height-relaxed;
+  }
+
+  // Enlace interactivo "Ver Receta Completa"
   &__link {
-    display: inline-flex; align-items: center; gap: $spacing-xs;
-    color: $color-primary-600; font-size: $font-size-sm; font-weight: $font-weight-semibold;
-    transition: color $transition-fast, gap $transition-fast; margin-top: auto;
-    &:hover { color: $color-primary-700; gap: $spacing-sm; }
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: $color-primary-600;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    transition: color $transition-fast, gap $transition-fast;
+    margin-top: auto;                    // Fuerza al enlace a colocarse siempre abajo de la tarjeta
+
+    // Desplazamiento interactivo de flecha en hover
+    &:hover {
+      color: $color-primary-700;
+      gap: $spacing-sm;
+    }
   }
 }

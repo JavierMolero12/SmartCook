@@ -1,20 +1,25 @@
-// ═══════════════════════════════════════════════════════════════
-// SMARTCOOK — COMPONENTE: HERO SECTION
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: HERO SECTION (BIENVENIDA PREMIUM)
+   Sección de entrada de la aplicación. Contiene degradados complejos,
+   animaciones de partículas flotantes, badges, títulos ornamentados,
+   llamada a la acción (CTA) y panel de estadísticas del sistema.
+   ═══════════════════════════════════════════════════════════════ */
 
 .hero {
   position: relative;
-  min-height: 100vh;
-  @include flex-center;
-  overflow: hidden;
+  min-height: 100vh;             // Ocupa el 100% de la altura de pantalla visible
+  @include flex-center;          // Centrado absoluto de los elementos en el canvas del hero
+  overflow: hidden;              // Evita que las partículas fluyan fuera de los bordes del hero
   padding: $spacing-4xl $container-padding;
 
+  // Fondo del Hero (Degradados de marca y soporte de partículas)
   &__background {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: 0;                  // Posicionamiento en el fondo (por detrás del contenido textual)
   }
 
+  // Gradiente complejo multicapa: simula luces ambientales mediante radial-gradients de verdes y naranjas
   &__gradient {
     position: absolute;
     inset: 0;
@@ -25,51 +30,59 @@
       linear-gradient(180deg, $color-neutral-0 0%, $color-neutral-50 100%);
   }
 
+  // Contenedor de emojis de comida flotantes (manejado por js/main.js)
   &__particles {
     position: absolute;
     inset: 0;
-    pointer-events: none;
+    pointer-events: none;        // Permite cliquear elementos de texto a través del contenedor
   }
 
+  // Tarjeta de contenido textual
   &__content {
     position: relative;
-    z-index: 1;
+    z-index: 1;                  // Posiciona el texto por encima del gradiente de fondo
     @include flex-col;
     align-items: center;
     text-align: center;
     max-width: 800px;
-    animation: fadeInUp 0.8s ease-out;
+    animation: fadeInUp 0.8s ease-out; // Entrada ascendente suave
   }
 
+  // Badge inteligente con bordes verdes claros
   &__badge {
     @include badge($color-primary-50, $color-primary-700);
     font-size: $font-size-sm;
     padding: $spacing-sm $spacing-lg;
     border: 1px solid $color-primary-200;
     margin-bottom: $spacing-xl;
-    animation: fadeInDown 0.6s ease-out 0.2s backwards;
+    animation: fadeInDown 0.6s ease-out 0.2s backwards; // Entrada retardada desde arriba
   }
 
+  // Título principal con tipografía Serif Display premium
   &__title {
     @include heading($font-size-4xl);
     margin-bottom: $spacing-lg;
     animation: fadeInUp 0.8s ease-out 0.3s backwards;
     line-height: 1.2;
 
+    // Escala del título en tablets
     @include respond-below('md') {
       font-size: $font-size-3xl;
     }
 
+    // Escala del título en dispositivos móviles pequeños
     @include respond-below('sm') {
       font-size: $font-size-2xl;
     }
   }
 
+  // Subrayado estilizado y gradiente para la palabra clave ("cocinar")
   &__title-highlight {
     color: $color-primary-500;
     position: relative;
     display: inline-block;
 
+    // Subrayado orgánico degradado de verde a naranja
     &::after {
       content: '';
       position: absolute;
@@ -83,6 +96,7 @@
     }
   }
 
+  // Subtítulo descriptivo con tipografía Outfit
   &__subtitle {
     @include body-text($font-size-md, $color-neutral-500);
     max-width: 600px;
@@ -94,6 +108,7 @@
     }
   }
 
+  // Botón CTA (Call-to-Action) principal con gradiente e inicio interactivo
   &__cta {
     display: inline-flex;
     align-items: center;
@@ -104,10 +119,11 @@
     font-weight: $font-weight-semibold;
     font-size: $font-size-md;
     border-radius: $radius-full;
-    box-shadow: 0 4px 15px rgba($color-primary-500, 0.35);
+    box-shadow: 0 4px 15px rgba($color-primary-500, 0.35); // Sombra verde
     transition: transform $transition-base, box-shadow $transition-base;
     animation: fadeInUp 0.8s ease-out 0.5s backwards;
 
+    // Efecto hover con elevación sutil y halo ampliado
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 25px rgba($color-primary-500, 0.45);
@@ -117,6 +133,7 @@
       transform: translateY(0);
     }
 
+    // Flecha SVG interna con desplazamiento hacia la derecha en hover
     svg {
       transition: transform $transition-fast;
     }
@@ -126,6 +143,7 @@
     }
   }
 
+  // Caja de estadísticas decorativas del Hero
   &__stats {
     display: flex;
     gap: $spacing-3xl;
@@ -137,12 +155,14 @@
     }
   }
 
+  // Bloque individual de estadística
   &__stat {
     @include flex-col;
     align-items: center;
     gap: $spacing-xs;
   }
 
+  // Número destacado de estadísticas (sección dinámica para recetas e ingredientes)
   &__stat-number {
     font-family: $font-display;
     font-size: $font-size-2xl;
@@ -154,6 +174,7 @@
     }
   }
 
+  // Etiqueta secundaria en mayúsculas de estadística
   &__stat-label {
     font-size: $font-size-sm;
     color: $color-neutral-400;

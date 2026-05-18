@@ -1,19 +1,23 @@
-// ═══════════════════════════════════════════════════════════════
-// SMARTCOOK — ARCHIVO PRINCIPAL SCSS
-// Punto de entrada que orquesta todos los parciales
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — ARCHIVO PRINCIPAL (ENTRYPOINT SCSS)
+   Este es el punto de entrada centralizador que orquesta la carga
+   y compilación de todos los parciales de hojas de estilo SASS.
+   Mantiene el orden lógico de dependencias para asegurar la cascada.
+   ═══════════════════════════════════════════════════════════════ */
 
-// 1. Configuración (sin output CSS)
-@import 'variables';
-@import 'mixins';
+// ── 1. Configuración de Base (Variables y Mixins globales) ──
+// Estos archivos no producen código CSS directo; definen tokens
+// y funciones que utilizan el resto de componentes inferiores.
+@import 'variables';  // Design tokens: colores, fuentes, espaciados y sombras
+@import 'mixins';     // Funciones reutilizables: responsive designs, glassmorphism, flex
 
-// 2. Base y animaciones
-@import 'animations';
-@import 'base';
+// ── 2. Base Estructural y Animación (Reglas Fundamentales) ──
+@import 'animations'; // Definición de keyframes y disparadores de scroll reveals
+@import 'base';       // Resets globales de navegadores y clases de utilidad (sr-only)
 
-// 3. Componentes
-@import 'header';
-@import 'hero';
-@import 'search';
-@import 'results';
-@import 'recommendation';
+// ── 3. Componentes de Interfaz y Vistas (Estructuras de SPA) ──
+@import 'header';     // Barra superior de navegación flotante y responsive toggle hamburguesa
+@import 'hero';       // Portada interactiva premium con fondo animado de partículas
+@import 'search';     // Formulario estructurado, autocompletado y botones selectores radio
+@import 'results';    // Cuadrícula y tarjetas de recetas analizadas por el motor de scoring
+@import 'recommendation'; // Desglose completo de la mejor receta recomendada e indicador circular

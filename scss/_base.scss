@@ -1,43 +1,54 @@
-// ═══════════════════════════════════════════════════════════════
-// SMARTCOOK — RESET Y ESTILOS BASE
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — RESET DE BOX-MODEL Y ESTILOS BASE HTML
+   Establece las reglas fundamentales y consistencia entre navegadores.
+   Configura fuentes por defecto, resets de cajas y barras de scroll.
+   ═══════════════════════════════════════════════════════════════ */
 
+// ── Reset Universal de Caja (Box-Model Consistente) ──
+// Asegura que paddings y bordes se calculen dentro de los anchos y alturas especificados.
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+// ── Configuración de Documento (Html) ──
 html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-  @include scrollbar-thin;
+  font-size: 16px;                     // Base 1rem = 16px para cálculos tipográficos
+  scroll-behavior: smooth;             // Habilita el desplazamiento animado suave en enlaces internos (#)
+  -webkit-text-size-adjust: 100%;      // Previene cambios de tamaño no deseados en iOS
+  @include scrollbar-thin;             // Inyección del mixin de barra de scroll premium personalizada
 }
 
+// ── Cuerpo del Sitio (Body) ──
 body {
-  font-family: $font-primary;
+  font-family: $font-primary;          // Tipografía premium Outfit
   font-size: $font-size-base;
   font-weight: $font-weight-regular;
   line-height: $line-height-normal;
-  color: $color-neutral-700;
-  background: $color-neutral-50;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  color: $color-neutral-700;           // Gris oscuro cálido para lectura relajada
+  background: $color-neutral-50;       // Fondo suave texturado para romper la dureza del blanco puro
+  -webkit-font-smoothing: antialiased; // Renderizado suavizado de tipografías en MacOS/Safari
+  -moz-osx-font-smoothing: grayscale;  // Renderizado suavizado para Firefox en Mac
+  overflow-x: hidden;                  // Previene scrolls horizontales accidentales por partículas fuera de margen
 }
 
+// ── Resets de Elementos Clave ──
+
+// Imagenes completamente adaptativas y fluidas
 img {
   max-width: 100%;
   height: auto;
-  display: block;
+  display: block;                      // Elimina el espacio fantasma inferior (whitespace inline)
 }
 
+// Enlaces limpios sin subrayados duros del sistema
 a {
   color: inherit;
   text-decoration: none;
 }
 
+// Botones normalizados sin bordes o fondos por defecto de navegadores
 button {
   cursor: pointer;
   font-family: inherit;
@@ -46,28 +57,35 @@ button {
   background: none;
 }
 
+// Asegura consistencia en elementos de formulario
 input, select, textarea {
   font-family: inherit;
 }
 
+// Listas sin viñetas por defecto (ideal para componentes como la grilla de ingredientes)
 ul, ol {
   list-style: none;
 }
 
+// Títulos con colores consistentes de alto contraste
 h1, h2, h3, h4, h5, h6 {
   color: $color-neutral-900;
 }
 
+// Personalización de la selección de textos por parte del usuario
 ::selection {
-  background: rgba($color-primary-400, 0.25);
+  background: rgba($color-primary-400, 0.25); // Halo verde semitransparente
   color: $color-neutral-900;
 }
 
-// ── Utilidades Globales ──
+// ── Clases Utilitarias de Accesibilidad y Control Global ──
+
+// Oculta contenido para usuarios visuales pero mantiene indexación para lectores de pantalla
 .sr-only {
   @include visually-hidden;
 }
 
+// Control seguro de ocultamiento físico de componentes
 [hidden] {
   display: none !important;
 }

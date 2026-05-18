@@ -1,21 +1,26 @@
-// ═══════════════════════════════════════════════════════════════
-// SMARTCOOK — COMPONENTE: SECCIÓN DE BÚSQUEDA
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: SECCIÓN DE BÚSQUEDA (FORMULARIO)
+   Controla el formulario de filtrado, el campo de autocompletado,
+   los menús desplegables, los radios de simplicidad y los botones de
+   búsqueda con estados de carga (loading) dinámicos.
+   ═══════════════════════════════════════════════════════════════ */
 
 .search {
   padding: $spacing-4xl 0;
-  background: $color-neutral-0;
+  background: $color-neutral-0;          // Fondo blanco para dar sensación de pulcritud
   border-top: 1px solid $color-neutral-100;
 
   &__container {
     @include container;
   }
 
+  // Cabecera de la sección de búsqueda
   &__header {
     text-align: center;
     margin-bottom: $spacing-3xl;
   }
 
+  // Badge naranja de paso interactivo ("Paso 1")
   &__label {
     @include badge($color-accent-50, $color-accent-700);
     font-size: $font-size-xs;
@@ -23,6 +28,7 @@
     margin-bottom: $spacing-md;
   }
 
+  // Título de la sección de búsqueda con tipografía Serif
   &__title {
     @include heading($font-size-3xl);
     margin-bottom: $spacing-md;
@@ -32,40 +38,46 @@
     }
   }
 
+  // Subtítulo con instrucciones del formulario
   &__description {
     @include body-text($font-size-md, $color-neutral-500);
     max-width: 550px;
     margin-inline: auto;
   }
 
+  // Rejilla de formulario de 2 columnas
   &__form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: $spacing-xl;
     margin-bottom: $spacing-2xl;
 
+    // Colapsa a 1 columna en pantallas de tablet o móviles
     @include respond-below('md') {
       grid-template-columns: 1fr;
     }
   }
 
+  // Caja de acciones principales del formulario (botones Buscar y Limpiar)
   &__actions {
     @include flex-center;
     gap: $spacing-md;
-    flex-wrap: wrap;
+    flex-wrap: wrap;             // Permite apilar botones si el espacio horizontal se reduce
   }
 }
 
-// ── Componente: Form Group ──
+// ── Componente: Form Group (Contenedor de Input + Label) ──
 .form-group {
   @include flex-col;
   gap: $spacing-sm;
-  position: relative;
+  position: relative;            // Base absoluta para posicionar el dropdown de autocompletado
 
+  // Ocupa el 100% del ancho del grid (usado en la sección de Simplicidad)
   &--full {
     grid-column: 1 / -1;
   }
 
+  // Etiquetas identificativas de los campos
   &__label {
     display: flex;
     align-items: center;
@@ -75,23 +87,28 @@
     color: $color-neutral-700;
   }
 
+  // Icono emoji delante del texto de la etiqueta
   &__icon {
     font-size: $font-size-md;
   }
 
+  // Inputs con base inyectada desde mixins
   &__input {
     @include input-base;
   }
 
+  // Selects (desplegables personalizados de Cocina y Área)
   &__select {
     @include input-base;
     cursor: pointer;
-    appearance: none;
+    appearance: none;            // Oculta la flecha nativa fea del navegador
+    // Inyecta un chevron SVG personalizado mediante Data-URI para asegurar consistencia
     background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2378756e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right $spacing-lg center;
     padding-right: $spacing-3xl;
 
+    // Variante pequeña de select (usada en la ordenación de resultados)
     &--small {
       padding: $spacing-sm $spacing-2xl $spacing-sm $spacing-md;
       font-size: $font-size-sm;
@@ -99,14 +116,16 @@
     }
   }
 
+  // Mensaje de error de validación inyectado por JS
   &__error {
     font-size: $font-size-xs;
-    color: $color-danger;
+    color: $color-danger;        // Rojo peligro
     font-weight: $font-weight-medium;
-    min-height: 1rem;
+    min-height: 1rem;            // Previene saltos de layout verticales cuando aparece
     transition: opacity $transition-fast;
   }
 
+  // Panel flotante absoluto con sugerencias de autocompletado
   &__suggestions {
     position: absolute;
     top: 100%;
@@ -118,34 +137,39 @@
     border-radius: $radius-lg;
     box-shadow: $shadow-lg;
     max-height: 200px;
-    overflow-y: auto;
+    overflow-y: auto;            // Scroll interno si hay más de 5 sugerencias
     display: none;
     @include scrollbar-thin;
 
+    // Clase activa añadida por JS cuando se encuentran coincidencias
     &.is-visible {
       display: block;
       animation: fadeInDown 0.2s ease;
     }
   }
 
+  // Elemento individual dentro del autocompletado
   &__suggestion-item {
     padding: $spacing-sm $spacing-lg;
     cursor: pointer;
     font-size: $font-size-sm;
     transition: background $transition-fast;
 
+    // Efecto interactivo al pasar el ratón por la sugerencia
     &:hover {
       background: $color-primary-50;
       color: $color-primary-700;
     }
   }
 
+  // Caja contenedora de opciones de Simplicidad (tipo Radio)
   &__radio-group {
     display: flex;
     flex-wrap: wrap;
     gap: $spacing-md;
   }
 
+  // Botón Radio interactivo estilizado como una tarjeta seleccionable
   &__radio {
     display: flex;
     align-items: center;
@@ -163,18 +187,22 @@
       background: $color-primary-50;
     }
 
+    // Oculta el círculo input radio nativo feo
     input {
       display: none;
 
+      // Estilos cuando el radio de fondo está seleccionado (:checked)
       &:checked + .form-group__radio-custom {
         border-color: $color-primary-500;
         background: $color-primary-500;
 
+        // Agranda el punto blanco central
         &::after {
           transform: scale(1);
         }
       }
 
+      // Estilo de texto activo del radio
       &:checked ~ span:last-child {
         color: $color-primary-700;
         font-weight: $font-weight-medium;
@@ -187,6 +215,7 @@
     }
   }
 
+  // Estructura circular personalizada que simula el selector del radio
   &__radio-custom {
     width: 18px;
     height: 18px;
@@ -196,19 +225,21 @@
     transition: border-color $transition-fast, background $transition-fast;
     flex-shrink: 0;
 
+    // Punto blanco central que aparece al activarse
     &::after {
       content: '';
       position: absolute;
       inset: 3px;
       background: $color-neutral-0;
       border-radius: 50%;
-      transform: scale(0);
-      transition: transform $transition-spring;
+      transform: scale(0);       // Oculto por defecto usando transformaciones a 0
+      transition: transform $transition-spring; // Entrada elástica premium
     }
   }
 }
 
-// Estilo del radio padre cuando está seleccionado
+// Selectores avanzados compatibles con navegadores modernos usando :has()
+// Detecta si el input interno está marcado y aplica el fondo de tarjeta activa de color primario.
 .form-group__radio:has(input:checked) {
   border-color: $color-primary-400;
   background: $color-primary-50;
@@ -228,6 +259,7 @@
   position: relative;
   overflow: hidden;
 
+  // Botón principal de búsqueda con gradiente de verdes
   &--primary {
     background: linear-gradient(135deg, $color-primary-500, $color-primary-600);
     color: $color-neutral-0;
@@ -243,6 +275,7 @@
       box-shadow: 0 2px 10px rgba($color-primary-500, 0.3);
     }
 
+    // Botón deshabilitado durante la carga
     &:disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -251,6 +284,7 @@
     }
   }
 
+  // Botón secundario estilizado con borde
   &--ghost {
     background: transparent;
     color: $color-neutral-500;
@@ -263,15 +297,16 @@
     }
   }
 
+  // Estado especial durante peticiones asíncronas lentas
   &--loading {
-    pointer-events: none;
+    pointer-events: none;        // Bloquea pulsaciones dobles molestas
 
     .btn__text {
-      opacity: 0;
+      opacity: 0;                // Desvanece temporalmente el texto de "Buscar"
     }
 
     .btn__loader {
-      display: block;
+      display: block;            // Muestra el spinner de carga central
     }
   }
 
@@ -279,6 +314,7 @@
     transition: opacity $transition-fast;
   }
 
+  // Spinner de carga circular infinito inyectado en el botón
   &__loader {
     display: none;
     position: absolute;
@@ -287,6 +323,6 @@
     border: 3px solid rgba(255, 255, 255, 0.3);
     border-top-color: $color-neutral-0;
     border-radius: 50%;
-    animation: spin 0.7s linear infinite;
+    animation: spin 0.7s linear infinite; // Giro continuo rápido
   }
 }

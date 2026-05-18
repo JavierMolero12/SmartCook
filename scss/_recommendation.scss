@@ -1,151 +1,395 @@
-// ═══════════════════════════════════════════════════════════════
-// SMARTCOOK — COMPONENTE: RECOMENDACIÓN FINAL
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   SMARTCOOK — COMPONENTE: RECOMENDACIÓN DESTACADA (TOP 1 RECETA)
+   Muestra el desglose pormenorizado y profundo de la mejor receta
+   seleccionada por el algoritmo de scoring. Contiene un círculo gigante
+   de puntuación animado, grillas de ingredientes, justificaciones de
+   desempeño, y botones directos a YouTube y a la fuente original.
+   ═══════════════════════════════════════════════════════════════ */
 
 .recommendation {
   padding: $spacing-4xl 0;
-  background: $color-neutral-0;
-  display: none;
+  background: $color-neutral-0;          // Alternancia a fondo blanco limpio
+  display: none;                         // Oculto por defecto hasta que termine la búsqueda
 
-  &.is-visible { display: block; animation: fadeInUp 0.6s ease; }
-
-  &__container { @include container; }
-
-  &__header { text-align: center; margin-bottom: $spacing-2xl; }
-
-  &__label {
-    @include badge($color-accent-50, $color-accent-700);
-    font-size: $font-size-xs; border: 1px solid $color-accent-200; margin-bottom: $spacing-md;
+  // Inyectado por JS cuando hay al menos una receta analizada con éxito
+  &.is-visible {
+    display: block;
+    animation: fadeInUp 0.6s ease;
   }
 
-  &__title { @include heading($font-size-3xl); @include respond-below('md') { font-size: $font-size-2xl; } }
+  &__container {
+    @include container;
+  }
 
+  // Cabecera de la sección destacada
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+  }
+
+  // Badge de paso interactivo naranja ("Paso 3")
+  &__label {
+    @include badge($color-accent-50, $color-accent-700);
+    font-size: $font-size-xs;
+    border: 1px solid $color-accent-200;
+    margin-bottom: $spacing-md;
+  }
+
+  // Título Serif elegante de la sección
+  &__title {
+    @include heading($font-size-3xl);
+
+    @include respond-below('md') {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  // Contenedor principal de la tarjeta de recomendación destacada
   &__card {
-    max-width: 800px; margin: 0 auto;
+    max-width: 800px;
+    margin: 0 auto;
+    // Gradiente sutil y elegante de blanco a verde claro de marca
     background: linear-gradient(135deg, $color-neutral-0 0%, $color-primary-50 100%);
-    border: 2px solid $color-primary-200; border-radius: $radius-2xl;
-    padding: $spacing-2xl; box-shadow: $shadow-xl; position: relative; overflow: hidden;
+    border: 2px solid $color-primary-200;
+    border-radius: $radius-2xl;
+    padding: $spacing-2xl;
+    box-shadow: $shadow-xl;               // Sombra profunda premium
+    position: relative;
+    overflow: hidden;
 
+    // Decoración de círculo brillante translúcido en la esquina superior derecha
     &::before {
-      content: ''; position: absolute; top: 0; right: 0; width: 200px; height: 200px;
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
       background: radial-gradient(circle, rgba($color-primary-300, 0.15), transparent 70%);
-      border-radius: 50%; transform: translate(30%, -30%);
+      border-radius: 50%;
+      transform: translate(30%, -30%);
     }
   }
 }
 
-// ── Contenido inyectado en la recomendación ──
+// ── Componente Interno inyectado dinámicamente (.reco) ──
 .reco {
-  position: relative; z-index: 1;
+  position: relative;
+  z-index: 1;                            // Mantiene el contenido visible sobre el círculo decorativo
 
-  &__header { @include flex-between; flex-wrap: wrap; gap: $spacing-lg; margin-bottom: $spacing-xl;
-    @include respond-below('sm') { flex-direction: column; align-items: flex-start; }
+  // Cabecera de la receta destacada
+  &__header {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    // Apilado en una columna pura en dispositivos móviles pequeños
+    @include respond-below('sm') {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
-  &__meal-info { flex: 1; }
-  &__meal-name { @include heading($font-size-2xl); margin-bottom: $spacing-xs; }
-  &__meal-meta { display: flex; gap: $spacing-md; flex-wrap: wrap; }
-  &__meal-tag { @include badge($color-primary-100, $color-primary-700); font-size: $font-size-xs; }
+  &__meal-info {
+    flex: 1;
+  }
 
+  // Nombre de la receta en escala tipográfica grande
+  &__meal-name {
+    @include heading($font-size-2xl);
+    margin-bottom: $spacing-xs;
+  }
+
+  &__meal-meta {
+    display: flex;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+  }
+
+  // Badge de categoría del plato
+  &__meal-tag {
+    @include badge($color-primary-100, $color-primary-700);
+    font-size: $font-size-xs;
+  }
+
+  // Círculo gigante premium de puntuación (Score Circular Badge)
   &__score-circle {
-    width: 90px; height: 90px; border-radius: 50%; @include flex-center; flex-direction: column;
-    background: linear-gradient(135deg, $color-primary-500, $color-primary-600);
-    color: $color-neutral-0; box-shadow: 0 4px 15px rgba($color-primary-500, 0.35);
-    flex-shrink: 0; animation: bounceIn 0.6s ease 0.3s backwards;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    @include flex-center;
+    flex-direction: column;
+    background: linear-gradient(135deg, $color-primary-500, $color-primary-600); // Gradiente verde de marca
+    color: $color-neutral-0;
+    box-shadow: 0 4px 15px rgba($color-primary-500, 0.35);
+    flex-shrink: 0;
+    animation: bounceIn 0.6s ease 0.3s backwards; // Entrada elástica premium y retardada
   }
 
-  &__score-number { font-size: $font-size-2xl; font-weight: $font-weight-extrabold; line-height: 1; }
-  &__score-total { font-size: $font-size-xs; opacity: 0.8; }
+  // Número gigante interior (ej. "95")
+  &__score-number {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-extrabold;
+    line-height: 1;
+  }
 
+  // Subtexto "/100" del círculo
+  &__score-total {
+    font-size: $font-size-xs;
+    opacity: 0.8;
+  }
+
+  // Imagen destacada en alta definición del plato
   &__image {
-    width: 100%; height: 280px; border-radius: $radius-xl; overflow: hidden; margin-bottom: $spacing-xl;
-    img { width: 100%; height: 100%; object-fit: cover; }
+    width: 100%;
+    height: 280px;
+    border-radius: $radius-xl;
+    overflow: hidden;
+    margin-bottom: $spacing-xl;
+    box-shadow: $shadow-md;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
-  &__body { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-xl;
-    @include respond-below('md') { grid-template-columns: 1fr; }
+  // Grid de contenido de 2 columnas (Ingredientes a la izquierda, Preparación a la derecha)
+  &__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-xl;
+
+    // Colapsa a 1 columna en tablets y móviles
+    @include respond-below('md') {
+      grid-template-columns: 1fr;
+    }
   }
 
-  &__section { margin-bottom: $spacing-lg; }
+  &__section {
+    margin-bottom: $spacing-lg;
+  }
+
+  // Título estilizado para Ingredientes y Preparación
   &__section-title {
-    font-size: $font-size-sm; font-weight: $font-weight-bold; color: $color-primary-700;
-    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-md;
-    padding-bottom: $spacing-sm; border-bottom: 2px solid $color-primary-200;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $color-primary-700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-sm;
+    border-bottom: 2px solid $color-primary-200; // Línea decorativa verde claro
   }
 
-  &__ingredients-grid { display: flex; flex-wrap: wrap; gap: $spacing-sm; }
+  // Grilla de ingredientes del desglose final
+  &__ingredients-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  // Ingrediente individual con su cantidad y medida
   &__ingredient-item {
-    display: flex; align-items: center; gap: $spacing-xs; font-size: $font-size-sm;
-    padding: $spacing-xs $spacing-sm; background: $color-neutral-0; border-radius: $radius-md;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: $font-size-sm;
+    padding: $spacing-xs $spacing-sm;
+    background: $color-neutral-0;
+    border-radius: $radius-md;
     border: 1px solid $color-neutral-200;
-    &--match { border-color: $color-primary-400; background: $color-primary-50; font-weight: $font-weight-medium; }
+
+    // Destacado especial si coincide con el ingrediente buscado
+    &--match {
+      border-color: $color-primary-400;
+      background: $color-primary-50;
+      font-weight: $font-weight-medium;
+    }
   }
 
+  // Bloque justificativo completo e interactivo del TOP 1
   &__justification {
-    grid-column: 1 / -1; padding: $spacing-xl; background: $color-neutral-0;
-    border-radius: $radius-xl; border-left: 4px solid $color-primary-500;
+    grid-column: 1 / -1;                 // Ocupa todo el ancho disponible del grid
+    padding: $spacing-xl;
+    background: $color-neutral-0;
+    border-radius: $radius-xl;
+    border-left: 4px solid $color-primary-500;
   }
+
   &__justification-title {
-    display: flex; align-items: center; gap: $spacing-sm;
-    font-size: $font-size-base; font-weight: $font-weight-bold; color: $color-primary-700;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $color-primary-700;
     margin-bottom: $spacing-md;
   }
-  &__justification-text { font-size: $font-size-base; color: $color-neutral-600; line-height: $line-height-relaxed; }
-  &__justification-points { margin-top: $spacing-md; }
-  &__justification-point {
-    display: flex; align-items: flex-start; gap: $spacing-sm; margin-bottom: $spacing-sm;
-    font-size: $font-size-sm; color: $color-neutral-600;
-    &::before { content: '✓'; color: $color-primary-500; font-weight: $font-weight-bold; flex-shrink: 0; }
+
+  &__justification-text {
+    font-size: $font-size-base;
+    color: $color-neutral-600;
+    line-height: $line-height-relaxed;
   }
 
-  &__actions { grid-column: 1 / -1; @include flex-center; gap: $spacing-md; margin-top: $spacing-lg; }
+  // Puntos clave analizados del porqué se recomienda
+  &__justification-points {
+    margin-top: $spacing-md;
+  }
+
+  &__justification-point {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+    font-size: $font-size-sm;
+    color: $color-neutral-600;
+
+    // Checkmark verde de éxito dibujado mediante pseudocódigo
+    &::before {
+      content: '✓';
+      color: $color-primary-500;
+      font-weight: $font-weight-bold;
+      flex-shrink: 0;
+    }
+  }
+
+  // Caja de botones a fuentes externas de receta y YouTube
+  &__actions {
+    grid-column: 1 / -1;
+    @include flex-center;
+    gap: $spacing-md;
+    margin-top: $spacing-lg;
+  }
+
+  // Botón directo a YouTube o fuente original
   &__btn-source {
-    display: inline-flex; align-items: center; gap: $spacing-sm;
-    padding: $spacing-md $spacing-xl; background: $color-primary-500; color: $color-neutral-0;
-    border-radius: $radius-full; font-weight: $font-weight-semibold;
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-md $spacing-xl;
+    background: $color-primary-500;
+    color: $color-neutral-0;
+    border-radius: $radius-full;
+    font-weight: $font-weight-semibold;
     transition: background $transition-fast, transform $transition-fast;
-    &:hover { background: $color-primary-600; transform: translateY(-1px); }
+
+    &:hover {
+      background: $color-primary-600;
+      transform: translateY(-1px);
+    }
   }
 }
 
 // ═══════════════════════════════════════════════════════════════
-// LOADING OVERLAY
+// COMPONENTE: PANTALLA DE CARGA (LOADING OVERLAY)
+// Contenedor semitransparentado absoluto que bloquea pulsaciones
 // ═══════════════════════════════════════════════════════════════
 
 .loader-overlay {
-  position: fixed; inset: 0; @include flex-center; z-index: $z-overlay;
-  background: rgba($color-neutral-0, 0.9); backdrop-filter: blur(8px);
-  display: none;
+  position: fixed;
+  inset: 0;
+  @include flex-center;
+  z-index: $z-overlay;
+  background: rgba($color-neutral-0, 0.9); // Fondo blanco translúcido
+  backdrop-filter: blur(8px);             // Desenfoque elegante de la UI trasera
+  display: none;                         // Oculto por defecto
 
-  &.is-visible { display: flex; animation: fadeIn 0.3s ease; }
-
-  &__content { @include flex-col; align-items: center; gap: $spacing-lg; }
-  &__spinner {
-    width: 48px; height: 48px; border: 4px solid $color-neutral-200;
-    border-top-color: $color-primary-500; border-radius: 50%; animation: spin 0.8s linear infinite;
+  // Mostrado en js/main.js al realizar la orquestación asíncrona de datos
+  &.is-visible {
+    display: flex;
+    animation: fadeIn 0.3s ease;
   }
-  &__text { font-size: $font-size-lg; font-weight: $font-weight-semibold; color: $color-neutral-800; }
-  &__subtext { font-size: $font-size-sm; color: $color-neutral-400; }
+
+  // Caja interna central
+  &__content {
+    @include flex-col;
+    align-items: center;
+    gap: $spacing-lg;
+  }
+
+  // Spinner circular giratorio premium
+  &__spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid $color-neutral-200;
+    border-top-color: $color-primary-500; // Segmento de color verde de marca
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite; // Giro continuo
+  }
+
+  &__text {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-neutral-800;
+  }
+
+  // Subtexto dinámico con fases de estado (ej: "Consultando TheMealDB")
+  &__subtext {
+    font-size: $font-size-sm;
+    color: $color-neutral-400;
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════
-// FOOTER
+// COMPONENTE: PIE DE PÁGINA (FOOTER)
 // ═══════════════════════════════════════════════════════════════
 
 .footer {
-  padding: $spacing-2xl 0; background: $color-neutral-900; color: $color-neutral-400;
+  padding: $spacing-2xl 0;
+  background: $color-neutral-900;        // Fondo negro orgánico de alto contraste
+  color: $color-neutral-400;
 
-  &__container { @include container; @include flex-between; flex-wrap: wrap; gap: $spacing-lg;
-    @include respond-below('md') { flex-direction: column; text-align: center; }
+  // Caja alineada
+  &__container {
+    @include container;
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: $spacing-lg;
+
+    // Alineado centralizado vertical en teléfonos móviles
+    @include respond-below('md') {
+      flex-direction: column;
+      text-align: center;
+    }
   }
 
-  &__logo { font-size: $font-size-lg; font-weight: $font-weight-bold; color: $color-neutral-0; }
-  &__logo-accent { color: $color-primary-400; }
-  &__tagline { font-size: $font-size-sm; margin-top: $spacing-xs; }
+  &__logo {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-neutral-0;
+  }
 
-  &__info { font-size: $font-size-sm; text-align: right;
-    @include respond-below('md') { text-align: center; }
-    a { color: $color-primary-400; &:hover { text-decoration: underline; } }
-    p + p { margin-top: $spacing-xs; }
+  &__logo-accent {
+    color: $color-primary-400;
+  }
+
+  &__tagline {
+    font-size: $font-size-sm;
+    margin-top: $spacing-xs;
+  }
+
+  // Información de derechos de autor y referencias de red
+  &__info {
+    font-size: $font-size-sm;
+    text-align: right;
+
+    @include respond-below('md') {
+      text-align: center;
+    }
+
+    a {
+      color: $color-primary-400;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    p + p {
+      margin-top: $spacing-xs;
+    }
   }
 }
