@@ -57,6 +57,11 @@
     position: relative;
     overflow: hidden;
 
+    @include respond-below('sm') {
+      padding: $spacing-md;
+      border-radius: $radius-xl;
+    }
+
     // Decoración de círculo brillante translúcido en la esquina superior derecha
     &::before {
       content: '';
@@ -84,10 +89,11 @@
     gap: $spacing-lg;
     margin-bottom: $spacing-xl;
 
-    // Apilado en una columna pura en dispositivos móviles pequeños
+    // Apilado en una columna pura en dispositivos móviles pequeños y centrado
     @include respond-below('sm') {
-      flex-direction: column;
-      align-items: flex-start;
+      flex-direction: column-reverse;
+      align-items: center;
+      text-align: center;
     }
   }
 
@@ -105,6 +111,10 @@
     display: flex;
     gap: $spacing-md;
     flex-wrap: wrap;
+
+    @include respond-below('sm') {
+      justify-content: center;
+    }
   }
 
   // Badge de categoría del plato
@@ -148,6 +158,10 @@
     overflow: hidden;
     margin-bottom: $spacing-xl;
     box-shadow: $shadow-md;
+
+    @include respond-below('sm') {
+      height: 180px;
+    }
 
     img {
       width: 100%;
@@ -217,6 +231,10 @@
     background: $color-neutral-0;
     border-radius: $radius-xl;
     border-left: 4px solid $color-primary-500;
+
+    @include respond-below('sm') {
+      padding: $spacing-md;
+    }
   }
 
   &__justification-title {
@@ -263,12 +281,18 @@
     @include flex-center;
     gap: $spacing-md;
     margin-top: $spacing-lg;
+
+    @include respond-below('sm') {
+      flex-direction: column;
+      width: 100%;
+    }
   }
 
   // Botón directo a YouTube o fuente original
   &__btn-source {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: $spacing-sm;
     padding: $spacing-md $spacing-xl;
     background: $color-primary-500;
@@ -280,6 +304,11 @@
     &:hover {
       background: $color-primary-600;
       transform: translateY(-1px);
+    }
+
+    @include respond-below('sm') {
+      width: 100%;
+      justify-content: center;
     }
   }
 }

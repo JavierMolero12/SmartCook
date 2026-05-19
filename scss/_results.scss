@@ -224,6 +224,12 @@
     @include flex-between;
     gap: $spacing-sm;
     margin-bottom: $spacing-sm;
+
+    @include respond-below('sm') {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-xs;
+    }
   }
 
   // Nombre de la receta

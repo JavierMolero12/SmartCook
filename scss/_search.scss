@@ -63,6 +63,11 @@
     @include flex-center;
     gap: $spacing-md;
     flex-wrap: wrap;             // Permite apilar botones si el espacio horizontal se reduce
+
+    @include respond-below('sm') {
+      flex-direction: column;
+      width: 100%;
+    }
   }
 }
 
@@ -167,6 +172,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: $spacing-md;
+
+    @include respond-below('sm') {
+      flex-direction: column;
+      width: 100%;
+    }
   }
 
   // Botón Radio interactivo estilizado como una tarjeta seleccionable
@@ -185,6 +195,10 @@
     &:hover {
       border-color: $color-primary-300;
       background: $color-primary-50;
+    }
+
+    @include respond-below('sm') {
+      width: 100%;
     }
 
     // Oculta el círculo input radio nativo feo
@@ -258,6 +272,10 @@
   transition: all $transition-base;
   position: relative;
   overflow: hidden;
+
+  @include respond-below('sm') {
+    width: 100%;
+  }
 
   // Botón principal de búsqueda con gradiente de verdes
   &--primary {

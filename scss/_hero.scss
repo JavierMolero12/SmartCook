@@ -12,6 +12,11 @@
   overflow: hidden;              // Evita que las partículas fluyan fuera de los bordes del hero
   padding: $spacing-4xl $container-padding;
 
+  @include respond-below('sm') {
+    padding: $spacing-2xl $spacing-md;
+    min-height: 85vh;
+  }
+
   // Fondo del Hero (Degradados de marca y soporte de partículas)
   &__background {
     position: absolute;
@@ -151,7 +156,9 @@
     animation: fadeInUp 0.8s ease-out 0.7s backwards;
 
     @include respond-below('sm') {
-      gap: $spacing-xl;
+      gap: $spacing-lg;
+      flex-wrap: wrap;
+      justify-content: center;
     }
   }
 

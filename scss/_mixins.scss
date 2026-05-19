@@ -39,6 +39,10 @@
   max-width: $container-max-width;
   margin-inline: auto;          // Centrado horizontal moderno compatible con flujos RTL
   padding-inline: $container-padding;
+
+  @include respond-below('sm') {
+    padding-inline: $spacing-md;
+  }
 }
 
 // Atajo para cajas Flexbox perfectamente centradas en ambos ejes.
